@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrganicChem — Complete Tutor & Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Fira+Code:wght@300;400;500&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fefdf8;--bg2:#f5f3ea;--bg3:#ede9d8;--card:#fff;
+  --text:#1c1917;--muted:#6b6860;--dim:#a8a49e;
+  --green:#166534;--green2:#15803d;--green3:#dcfce7;--green4:#bbf7d0;
+  --amber:#92400e;--amber2:#b45309;--amber3:#fef3c7;
+  --rose:#9f1239;--rose3:#fce7f3;
+  --blue:#1e3a5f;--blue3:#dbeafe;
+  --violet:#5b21b6;--violet3:#ede9fe;
+  --border:#e7e5dc;--border2:#d1ccbb;
+  --shadow:0 2px 12px rgba(0,0,0,0.07);
+  --shadow2:0 8px 32px rgba(0,0,0,0.1);
+  --font-d:'Playfair Display',serif;
+  --font-b:'Nunito Sans',sans-serif;
+  --font-m:'Fira Code',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:15px;line-height:1.7}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--green2);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(254,253,248,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:56px;display:flex;align-items:center}
+.nav-inner{max-width:1400px;margin:0 auto;width:100%;padding:0 1.5rem;display:flex;align-items:center;gap:0}
+.nav-logo{font-family:var(--font-d);font-size:1.15rem;font-weight:700;color:var(--green);white-space:nowrap;margin-right:1rem;font-style:italic}
+.nav-scroll{display:flex;overflow-x:auto;gap:0;scrollbar-width:none;flex:1}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-scroll a{display:block;padding:0 11px;height:56px;line-height:56px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap;letter-spacing:0.03em;transition:color 0.2s,border-color 0.2s;border-bottom:2px solid transparent}
+.nav-scroll a:hover{color:var(--green)}
+.nav-scroll a.active{color:var(--green);border-bottom-color:var(--green)}
+.nav-test-btn{background:var(--green);color:#fff;font-family:var(--font-b);font-size:12px;font-weight:700;border:none;padding:8px 16px;cursor:pointer;white-space:nowrap;letter-spacing:0.04em;transition:background 0.2s;margin-left:0.5rem;flex-shrink:0}
+.nav-test-btn:hover{background:var(--green2)}
+
+/* PAGE */
+.page{padding-top:56px}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#f0efe6 0%,var(--bg) 60%);border-bottom:1px solid var(--border);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(22,101,52,0.06),transparent 70%);pointer-events:none}
+.hero-tag{font-family:var(--font-m);font-size:11px;color:var(--green2);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem}
+.hero h1{font-family:var(--font-d);font-size:clamp(2.4rem,5vw,4.2rem);font-weight:700;color:var(--text);line-height:1.1;margin-bottom:1rem}
+.hero h1 em{color:var(--green);font-style:italic}
+.hero-sub{max-width:560px;margin:0 auto 2.5rem;color:var(--muted);font-size:16px;font-weight:300}
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill{background:var(--card);border:1px solid var(--border2);padding:5px 14px;font-size:12px;font-weight:600;color:var(--muted);border-radius:0;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.pill:hover{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* SECTION */
+section.series{padding:4.5rem 0;border-bottom:1px solid var(--border)}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem}
+.series-header{display:flex;align-items:flex-start;gap:1.5rem;margin-bottom:2.5rem}
+.series-num{font-family:var(--font-m);font-size:11px;color:var(--dim);letter-spacing:0.1em;min-width:28px;margin-top:6px}
+.series-head-text .tag{font-family:var(--font-m);font-size:11px;color:var(--green2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.3rem}
+.series-head-text h2{font-family:var(--font-d);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:700;color:var(--text);line-height:1.1}
+.series-head-text h2 em{color:var(--green);font-style:italic}
+.series-head-text p{color:var(--muted);font-size:14px;max-width:620px;margin-top:0.5rem}
+
+/* FORMULA BAR */
+.formula-bar{background:var(--green);color:#fff;padding:1rem 1.5rem;display:flex;flex-wrap:wrap;gap:2rem;margin-bottom:2rem}
+.fb-item .fb-label{font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;opacity:0.7;margin-bottom:2px}
+.fb-item .fb-val{font-family:var(--font-m);font-size:14px;font-weight:500}
+
+/* CONTENT GRID */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);padding:1.5rem;box-shadow:var(--shadow)}
+.card-sm{background:var(--card);border:1px solid var(--border);padding:1rem}
+.card h4{font-family:var(--font-d);font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:0.5rem}
+.card p,.card ul,.card li{color:var(--muted);font-size:13.5px;line-height:1.7}
+.card ul{padding-left:1.2rem}
+.card li{margin-bottom:3px}
+
+/* MEMBER TABLE */
+.member-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:1.5rem}
+.member-table th{background:var(--bg2);font-family:var(--font-b);font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border2)}
+.member-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text)}
+.member-table tr:hover td{background:var(--bg2)}
+.mono{font-family:var(--font-m);font-size:13px;color:var(--amber2)}
+.tag-green{display:inline-block;padding:2px 8px;background:var(--green3);color:var(--green);font-size:11px;font-weight:700;letter-spacing:0.05em}
+.tag-amber{display:inline-block;padding:2px 8px;background:var(--amber3);color:var(--amber);font-size:11px;font-weight:700}
+.tag-blue{display:inline-block;padding:2px 8px;background:var(--blue3);color:var(--blue);font-size:11px;font-weight:700}
+.tag-violet{display:inline-block;padding:2px 8px;background:var(--violet3);color:var(--violet);font-size:11px;font-weight:700}
+.tag-rose{display:inline-block;padding:2px 8px;background:var(--rose3);color:var(--rose);font-size:11px;font-weight:700}
+
+/* CALLOUT */
+.callout{padding:1rem 1.2rem;border-left:3px solid;margin:1.2rem 0;font-size:13.5px}
+.callout.green{border-color:var(--green2);background:var(--green3)}
+.callout.amber{border-color:var(--amber2);background:var(--amber3)}
+.callout.rose{border-color:var(--rose);background:var(--rose3)}
+.callout.blue{border-color:var(--blue);background:var(--blue3)}
+.callout.violet{border-color:var(--violet);background:var(--violet3)}
+.callout-title{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.callout.green .callout-title{color:var(--green)}
+.callout.amber .callout-title{color:var(--amber)}
+.callout.rose .callout-title{color:var(--rose)}
+.callout.blue .callout-title{color:var(--blue)}
+.callout.violet .callout-title{color:var(--violet)}
+.callout p,.callout ul,.callout li{color:var(--text);line-height:1.7}
+.callout ul{padding-left:1.2rem}
+
+/* REACTION BLOCK */
+.rxn{background:var(--bg2);border:1px solid var(--border2);border-left:3px solid var(--amber2);padding:0.8rem 1.2rem;margin:0.8rem 0;font-family:var(--font-m);font-size:13px;color:var(--text)}
+.rxn .cond{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin:2rem 0}
+
+/* TEST SECTION */
+#test{background:var(--bg2);padding:5rem 0;border-top:3px solid var(--green)}
+.test-hero{text-align:center;margin-bottom:3rem}
+.test-hero h2{font-family:var(--font-d);font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--text)}
+.test-hero h2 em{color:var(--green);font-style:italic}
+.test-hero p{color:var(--muted);margin-top:0.5rem}
+
+/* TEST CONTROLS */
+.test-controls{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:2.5rem}
+.test-ctrl-btn{border:2px solid var(--border2);background:var(--card);color:var(--text);font-family:var(--font-b);font-size:13px;font-weight:600;padding:8px 18px;cursor:pointer;transition:all 0.2s}
+.test-ctrl-btn.selected{background:var(--green);color:#fff;border-color:var(--green)}
+.test-ctrl-btn:hover:not(.selected){border-color:var(--green2);color:var(--green)}
+.start-btn{background:var(--green);color:#fff;font-family:var(--font-b);font-size:15px;font-weight:700;border:none;padding:13px 36px;cursor:pointer;letter-spacing:0.05em;transition:background 0.2s;display:block;margin:1.5rem auto 0}
+.start-btn:hover{background:var(--green2)}
+
+/* QUIZ */
+#quiz-area{display:none}
+.quiz-progress-bar-wrap{background:var(--border);height:6px;border-radius:0;margin-bottom:2rem;overflow:hidden}
+.quiz-progress-bar{height:100%;background:var(--green2);transition:width 0.4s}
+.quiz-status{display:flex;justify-content:space-between;font-family:var(--font-m);font-size:12px;color:var(--muted);margin-bottom:1.5rem}
+.q-card{background:var(--card);border:1px solid var(--border);padding:2rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.q-meta{font-family:var(--font-m);font-size:11px;color:var(--green2);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.7rem;display:flex;justify-content:space-between}
+.q-text{font-family:var(--font-d);font-size:1.15rem;color:var(--text);margin-bottom:1.5rem;line-height:1.5}
+.q-options{display:flex;flex-direction:column;gap:8px}
+.q-option{background:var(--bg2);border:2px solid var(--border);padding:10px 16px;cursor:pointer;font-size:14px;color:var(--text);transition:all 0.15s;display:flex;align-items:center;gap:10px;text-align:left}
+.q-option:hover:not(.answered){border-color:var(--green2);background:var(--green3)}
+.q-option.correct{background:var(--green3);border-color:var(--green);color:var(--green)}
+.q-option.wrong{background:var(--rose3);border-color:var(--rose);color:var(--rose)}
+.q-option.reveal-correct{background:var(--green3);border-color:var(--green)}
+.q-option .opt-letter{font-family:var(--font-m);font-size:12px;font-weight:600;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;border:1px solid currentColor;opacity:0.7}
+.q-explain{margin-top:1rem;padding:1rem;background:var(--amber3);border-left:3px solid var(--amber2);font-size:13.5px;color:var(--text);display:none}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;flex-wrap:wrap;gap:1rem}
+.q-nav-btn{background:none;border:2px solid var(--border2);color:var(--text);font-family:var(--font-b);font-size:13px;font-weight:600;padding:9px 22px;cursor:pointer;transition:all 0.2s}
+.q-nav-btn:hover{border-color:var(--green);color:var(--green)}
+.q-nav-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.q-nav-btn.primary:hover{background:var(--green2)}
+.q-nav-btn:disabled{opacity:0.3;cursor:not-allowed}
+
+/* RESULTS */
+#results-area{display:none}
+.result-score-box{background:var(--green);color:#fff;padding:3rem;text-align:center;margin-bottom:2rem}
+.result-big{font-family:var(--font-d);font-size:5rem;font-weight:700;line-height:1}
+.result-label{font-size:14px;opacity:0.8;margin-top:0.5rem;letter-spacing:0.1em;text-transform:uppercase}
+.result-grade{font-family:var(--font-m);font-size:1.2rem;margin-top:1rem;font-weight:500}
+.result-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.result-cat{background:var(--card);border:1px solid var(--border);padding:1rem}
+.result-cat-name{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:6px}
+.result-cat-score{font-family:var(--font-d);font-size:1.8rem;font-weight:700;color:var(--green)}
+.result-cat-bar{height:4px;background:var(--border);margin-top:8px}
+.result-cat-fill{height:100%;background:var(--green2);transition:width 0.6s}
+.result-review{margin-top:2rem}
+.result-review-item{background:var(--card);border:1px solid var(--border);padding:1.2rem;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start}
+.rev-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:2px}
+.rev-icon.right{background:var(--green3);color:var(--green)}
+.rev-icon.wrong{background:var(--rose3);color:var(--rose)}
+.rev-q{font-size:13.5px;color:var(--text);flex:1}
+.rev-a{font-family:var(--font-m);font-size:12px;margin-top:4px}
+.rev-a.right{color:var(--green)}
+.rev-a.wrong{color:var(--rose)}
+
+/* UTILITY */
+.mt1{margin-top:0.8rem}.mt2{margin-top:1.5rem}.mb2{margin-bottom:1.5rem}
+h3.sub{font-family:var(--font-d);font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:0.8rem;margin-top:1.8rem}
+p.body{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:1rem}
+strong.hl{color:var(--green);font-weight:700}
+strong.ha{color:var(--amber2);font-weight:700}
+
+/* STRUCTURES VISUAL */
+.struct-box{background:var(--bg2);border:1px solid var(--border2);padding:1.2rem;text-align:center;font-family:var(--font-m);font-size:13px;color:var(--text)}
+.struct-box .struct-name{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.5rem}
+.struct-formula{font-size:15px;color:var(--amber2);display:block}
+.struct-iupac{font-size:11px;color:var(--green);margin-top:4px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s,transform 0.6s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:800px){
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
+  .formula-bar{gap:1rem}
+  .series-header{flex-direction:column;gap:0.5rem}
+  .nav-logo{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">OrganicChem</span>
+    <div class="nav-scroll">
+      <a href="#alkanes">Alkanes</a>
+      <a href="#alkenes">Alkenes</a>
+      <a href="#alkynes">Alkynes</a>
+      <a href="#arenes">Arenes</a>
+      <a href="#alkanols">Alkanols</a>
+      <a href="#aldehydes">Aldehydes</a>
+      <a href="#ketones">Ketones</a>
+      <a href="#carboxylic">Carboxylic Acids</a>
+      <a href="#esters">Esters</a>
+      <a href="#halogenoalkanes">Halogenoalkanes</a>
+      <a href="#amines">Amines</a>
+      <a href="#amides">Amides</a>
+      <a href="#polymers">Polymers</a>
+    </div>
+    <button class="nav-test-btn" onclick="document.getElementById('test').scrollIntoView({behavior:'smooth'})">📝 TAKE TEST</button>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Complete Organic Chemistry Tutor</div>
+  <h1>Every <em>Homologous Series</em><br>Fully Explained</h1>
+  <p class="hero-sub">From alkanes to amides — all functional groups, reactions, naming rules, and 110+ practice questions with instant feedback.</p>
+  <div class="hero-pills">
+    <a href="#alkanes" class="pill">Alkanes</a>
+    <a href="#alkenes" class="pill">Alkenes</a>
+    <a href="#alkynes" class="pill">Alkynes</a>
+    <a href="#arenes" class="pill">Arenes</a>
+    <a href="#alkanols" class="pill">Alkanols ✦</a>
+    <a href="#aldehydes" class="pill">Aldehydes</a>
+    <a href="#ketones" class="pill">Ketones</a>
+    <a href="#carboxylic" class="pill">Carboxylic Acids</a>
+    <a href="#esters" class="pill">Esters</a>
+    <a href="#halogenoalkanes" class="pill">Halogenoalkanes</a>
+    <a href="#amines" class="pill">Amines</a>
+    <a href="#amides" class="pill">Amides</a>
+    <a href="#polymers" class="pill">Polymers</a>
+    <a href="#test" class="pill" style="background:var(--green);color:#fff;border-color:var(--green)">📝 110 Questions</a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════ ALKANES ═══════════════════════════════════ -->
+<section class="series reveal" id="alkanes">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">01</span>
+    <div class="series-head-text">
+      <div class="tag">Saturated Hydrocarbons</div>
+      <h2><em>Alkanes</em></h2>
+      <p>The simplest hydrocarbons — containing only C–C and C–H single bonds. Saturated, non-polar, relatively unreactive.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">General Formula</div><div class="fb-val">CₙH₂ₙ₊₂</div></div>
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">None (C–H, C–C only)</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-ane</div></div>
+    <div class="fb-item"><div class="fb-label">Hybridisation</div><div class="fb-val">sp³ (109.5°)</div></div>
+    <div class="fb-item"><div class="fb-label">Bond Type</div><div class="fb-val">σ bonds only</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Structural</th><th>State (25°C)</th><th>Boiling Point</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Methane</td><td class="mono">CH₄</td><td class="mono">CH₄</td><td><span class="tag-blue">Gas</span></td><td>−161°C</td></tr>
+      <tr><td>2</td><td>Ethane</td><td class="mono">C₂H₆</td><td class="mono">CH₃CH₃</td><td><span class="tag-blue">Gas</span></td><td>−89°C</td></tr>
+      <tr><td>3</td><td>Propane</td><td class="mono">C₃H₈</td><td class="mono">CH₃CH₂CH₃</td><td><span class="tag-blue">Gas</span></td><td>−42°C</td></tr>
+      <tr><td>4</td><td>Butane</td><td class="mono">C₄H₁₀</td><td class="mono">CH₃(CH₂)₂CH₃</td><td><span class="tag-blue">Gas</span></td><td>−1°C</td></tr>
+      <tr><td>5</td><td>Pentane</td><td class="mono">C₅H₁₂</td><td class="mono">CH₃(CH₂)₃CH₃</td><td><span class="tag-green">Liquid</span></td><td>36°C</td></tr>
+      <tr><td>6</td><td>Hexane</td><td class="mono">C₆H₁₄</td><td class="mono">CH₃(CH₂)₄CH₃</td><td><span class="tag-green">Liquid</span></td><td>69°C</td></tr>
+      <tr><td>8</td><td>Octane</td><td class="mono">C₈H₁₈</td><td class="mono">CH₃(CH₂)₆CH₃</td><td><span class="tag-green">Liquid</span></td><td>126°C</td></tr>
+      <tr><td>10</td><td>Decane</td><td class="mono">C₁₀H₂₂</td><td class="mono">CH₃(CH₂)₈CH₃</td><td><span class="tag-green">Liquid</span></td><td>174°C</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Key Reactions</h4>
+      <h3 class="sub" style="font-size:1rem;margin-top:1rem">1. Combustion (most important)</h3>
+      <div class="rxn">CH₄ + 2O₂ → CO₂ + 2H₂O <span class="cond">(complete — excess O₂)</span></div>
+      <div class="rxn">2CH₄ + 3O₂ → 2CO + 4H₂O <span class="cond">(incomplete — limited O₂, produces toxic CO)</span></div>
+      <h3 class="sub" style="font-size:1rem">2. Free Radical Substitution (with halogens)</h3>
+      <div class="rxn">CH₄ + Cl₂ → CH₃Cl + HCl <span class="cond">(UV light / sunlight required — initiates chain reaction)</span></div>
+      <div class="callout amber">
+        <div class="callout-title">Free Radical Mechanism — 3 Steps</div>
+        <ul>
+          <li><strong>Initiation:</strong> Cl₂ → 2Cl• (UV light breaks Cl–Cl bond homolytically)</li>
+          <li><strong>Propagation:</strong> Cl• + CH₄ → CH₃• + HCl; then CH₃• + Cl₂ → CH₃Cl + Cl•</li>
+          <li><strong>Termination:</strong> Two radicals combine, e.g. Cl• + Cl• → Cl₂</li>
+        </ul>
+      </div>
+      <h3 class="sub" style="font-size:1rem">3. Thermal Cracking / Catalytic Cracking</h3>
+      <div class="rxn">C₁₀H₂₂ → C₅H₁₂ + C₅H₁₀ <span class="cond">(high temp ~500°C, zeolite catalyst — breaks large alkanes into useful smaller molecules + alkenes)</span></div>
+    </div>
+    <div class="card">
+      <h4>Properties & Isomerism</h4>
+      <p class="body">Alkanes are <strong class="hl">non-polar</strong> and held together by <strong>London dispersion forces</strong> (LDF) only. Boiling point rises with chain length (more LDF) and decreases with branching (less surface area → weaker LDF).</p>
+      <h3 class="sub" style="font-size:1rem">Structural Isomers of Butane (C₄H₁₀)</h3>
+      <div class="grid2 mt1">
+        <div class="struct-box"><div class="struct-name">n-Butane</div><span class="struct-formula">CH₃CH₂CH₂CH₃</span><span class="struct-iupac">Butane · bp −1°C</span></div>
+        <div class="struct-box"><div class="struct-name">Methylpropane</div><span class="struct-formula">CH₃CH(CH₃)CH₃</span><span class="struct-iupac">2-Methylpropane · bp −12°C</span></div>
+      </div>
+      <div class="callout green mt2">
+        <div class="callout-title">Physical Trend (down the group)</div>
+        <ul>
+          <li>Boiling point increases (more LDF)</li>
+          <li>Viscosity increases</li>
+          <li>C₁–C₄ gases; C₅–C₁₅ liquids; C₁₆+ solids at room temp</li>
+          <li>Density gradually increases but all less than water</li>
+          <li>All immiscible with water, soluble in organic solvents</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ ALKENES ═══════════════════════════════════ -->
+<section class="series reveal" id="alkenes">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">02</span>
+    <div class="series-head-text">
+      <div class="tag">Unsaturated Hydrocarbons</div>
+      <h2><em>Alkenes</em></h2>
+      <p>Contain a C=C double bond — one σ bond and one π bond. More reactive than alkanes due to the electron-rich π bond.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">General Formula</div><div class="fb-val">CₙH₂ₙ</div></div>
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">C=C (double bond)</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-ene</div></div>
+    <div class="fb-item"><div class="fb-label">Hybridisation</div><div class="fb-val">sp² (120°)</div></div>
+    <div class="fb-item"><div class="fb-label">Main Reactions</div><div class="fb-val">Addition, Polymerisation</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Structural Formula</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>Ethene</td><td class="mono">C₂H₄</td><td class="mono">CH₂=CH₂</td><td><span class="tag-blue">Gas</span></td></tr>
+      <tr><td>3</td><td>Propene</td><td class="mono">C₃H₆</td><td class="mono">CH₂=CHCH₃</td><td><span class="tag-blue">Gas</span></td></tr>
+      <tr><td>4</td><td>But-1-ene</td><td class="mono">C₄H₈</td><td class="mono">CH₂=CHCH₂CH₃</td><td><span class="tag-blue">Gas</span></td></tr>
+      <tr><td>4</td><td>But-2-ene</td><td class="mono">C₄H₈</td><td class="mono">CH₃CH=CHCH₃</td><td><span class="tag-blue">Gas</span></td></tr>
+      <tr><td>5</td><td>Pent-1-ene</td><td class="mono">C₅H₁₀</td><td class="mono">CH₂=CH(CH₂)₂CH₃</td><td><span class="tag-green">Liquid</span></td></tr>
+    </tbody>
+  </table>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Addition Reactions</h4>
+      <div class="rxn">CH₂=CH₂ + H₂ → CH₃CH₃ <span class="cond">Hydrogenation — Ni catalyst, 150°C (hardening of oils → margarine)</span></div>
+      <div class="rxn">CH₂=CH₂ + Br₂ → CH₂BrCH₂Br <span class="cond">Halogenation — decolourises bromine water (TEST for alkene)</span></div>
+      <div class="rxn">CH₂=CH₂ + HBr → CH₃CH₂Br <span class="cond">Hydrohalogenation — electrophilic addition</span></div>
+      <div class="rxn">CH₂=CH₂ + H₂O → CH₃CH₂OH <span class="cond">Hydration — conc. H₃PO₄, 300°C, 60 atm (industrial ethanol)</span></div>
+      <div class="rxn">CH₂=CH₂ + KMnO₄(aq) → diol <span class="cond">Oxidation — purple KMnO₄ decolourises (TEST for alkene)</span></div>
+      <div class="callout amber mt2">
+        <div class="callout-title">Markovnikov's Rule</div>
+        <p>When HX adds to an unsymmetrical alkene, the H goes to the carbon that already has more hydrogens (the less substituted carbon). This is because the more stable carbocation forms on the more substituted carbon.</p>
+        <div class="rxn" style="margin-top:8px">CH₃CH=CH₂ + HBr → CH₃CHBrCH₃ <span class="cond">NOT CH₃CH₂CH₂Br (major product via Markovnikov)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Geometric (cis/trans) Isomerism</h4>
+      <p class="body">Alkenes show geometric isomerism when each carbon of the C=C has two <em>different</em> groups. Restricted rotation around the double bond creates distinct isomers.</p>
+      <div class="grid2 mt1">
+        <div class="struct-box"><div class="struct-name">cis-but-2-ene</div><span class="struct-formula">Both CH₃ same side</span><span class="struct-iupac">bp 3.7°C — polar</span></div>
+        <div class="struct-box"><div class="struct-name">trans-but-2-ene</div><span class="struct-formula">CH₃ opposite sides</span><span class="struct-iupac">bp 0.9°C — non-polar</span></div>
+      </div>
+      <h4 style="margin-top:1.5rem">Polymerisation</h4>
+      <div class="rxn">n CH₂=CH₂ → [–CH₂–CH₂–]ₙ <span class="cond">Addition polymerisation — poly(ethene)/polyethylene · radical, cationic or Ziegler-Natta catalyst</span></div>
+      <div class="rxn">n CH₂=CHCH₃ → [–CH₂–CH(CH₃)–]ₙ <span class="cond">Poly(propene) — used in ropes, containers, carpets</span></div>
+      <div class="rxn">n CH₂=CHCl → [–CH₂–CHCl–]ₙ <span class="cond">Poly(chloroethene) PVC — pipes, window frames, flooring</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ ALKYNES ═══════════════════════════════════ -->
+<section class="series reveal" id="alkynes">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">03</span>
+    <div class="series-head-text">
+      <div class="tag">Triple Bond Hydrocarbons</div>
+      <h2><em>Alkynes</em></h2>
+      <p>Contain a C≡C triple bond (one σ + two π bonds). Linear geometry at the triple bond. More unsaturated than alkenes.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">General Formula</div><div class="fb-val">CₙH₂ₙ₋₂</div></div>
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">C≡C (triple bond)</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-yne</div></div>
+    <div class="fb-item"><div class="fb-label">Hybridisation</div><div class="fb-val">sp (180°)</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Structural</th><th>Bond Angle</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>Ethyne (acetylene)</td><td class="mono">C₂H₂</td><td class="mono">HC≡CH</td><td>180°</td></tr>
+      <tr><td>3</td><td>Propyne</td><td class="mono">C₃H₄</td><td class="mono">CH₃C≡CH</td><td>180° at C≡C</td></tr>
+      <tr><td>4</td><td>But-1-yne</td><td class="mono">C₄H₆</td><td class="mono">CH₃CH₂C≡CH</td><td>180° at C≡C</td></tr>
+      <tr><td>4</td><td>But-2-yne</td><td class="mono">C₄H₆</td><td class="mono">CH₃C≡CCH₃</td><td>180° at C≡C</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Reactions of Alkynes</h4>
+      <div class="rxn">HC≡CH + H₂ → CH₂=CH₂ <span class="cond">Lindlar's catalyst (Pd/CaCO₃/lead acetate) → cis-alkene (partial hydrogenation)</span></div>
+      <div class="rxn">HC≡CH + 2H₂ → CH₃CH₃ <span class="cond">Full hydrogenation with Ni — gives alkane</span></div>
+      <div class="rxn">HC≡CH + Br₂ → CHBr=CHBr → CHBr₂CHBr₂ <span class="cond">Addition of halogen — sequential addition (1 or 2 moles Br₂)</span></div>
+      <div class="rxn">HC≡CH + H₂O → CH₃CHO <span class="cond">Hydration — H₂SO₄/HgSO₄ catalyst via Markovnikov → ethanal (Wacker: Pd catalyst)</span></div>
+      <div class="rxn">HC≡CH + HCl → CH₂=CHCl <span class="cond">vinyl chloride (chloroethene) — monomer for PVC</span></div>
+    </div>
+    <div class="card">
+      <h4>Acidic Nature of Terminal Alkynes</h4>
+      <p class="body">Terminal alkynes (R–C≡C–<strong>H</strong>) are weakly acidic because the C–H bond uses sp-hybridised carbon (50% s-character), pulling electrons toward carbon and weakening the C–H bond.</p>
+      <div class="rxn">HC≡CH + NaNH₂ → HC≡C⁻Na⁺ + NH₃ <span class="cond">Formation of acetylide ion (nucleophile for C–C bond forming reactions)</span></div>
+      <div class="callout green mt2">
+        <div class="callout-title">Industrial Use of Ethyne</div>
+        <ul>
+          <li>Oxyacetylene welding (combustion at ~3500°C — hottest chemical flame)</li>
+          <li>Production of vinyl chloride → PVC</li>
+          <li>Production of acrylonitrile → nylon</li>
+          <li>Starting material for acetic acid synthesis</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ ARENES ═══════════════════════════════════ -->
+<section class="series reveal" id="arenes">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">04</span>
+    <div class="series-head-text">
+      <div class="tag">Aromatic Hydrocarbons</div>
+      <h2><em>Arenes</em></h2>
+      <p>Cyclic planar molecules with a delocalised π electron system. Benzene (C₆H₆) is the parent compound. Undergo electrophilic substitution rather than addition — to preserve aromaticity.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">Benzene Formula</div><div class="fb-val">C₆H₆</div></div>
+    <div class="fb-item"><div class="fb-label">Bond Angle</div><div class="fb-val">120°</div></div>
+    <div class="fb-item"><div class="fb-label">π electrons</div><div class="fb-val">6 (delocalised)</div></div>
+    <div class="fb-item"><div class="fb-label">Main Reactions</div><div class="fb-val">Electrophilic Substitution</div></div>
+    <div class="fb-item"><div class="fb-label">Hybridisation</div><div class="fb-val">sp² (all carbons)</div></div>
+  </div>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Structure of Benzene</h4>
+      <p class="body">All 6 C–C bonds are identical in length (139 pm — intermediate between single 154 pm and double 134 pm). This is because the 6 π electrons are fully delocalised in a ring above and below the plane.</p>
+      <div class="callout blue">
+        <div class="callout-title">Evidence Against Kekulé Structure</div>
+        <ul>
+          <li>All C–C bonds equal length (not alternating)</li>
+          <li>Does not decolourise bromine water (unlike alkenes)</li>
+          <li>Hydrogenation enthalpy less exothermic than expected (more stable)</li>
+          <li>Thermodynamic stability due to delocalisation energy (~150 kJ/mol)</li>
+        </ul>
+      </div>
+      <h4 class="mt2">Named Arene Compounds</h4>
+      <table class="member-table">
+        <thead><tr><th>Name</th><th>Formula</th><th>IUPAC</th></tr></thead>
+        <tbody>
+          <tr><td>Toluene</td><td class="mono">C₆H₅CH₃</td><td>Methylbenzene</td></tr>
+          <tr><td>Xylene</td><td class="mono">C₆H₄(CH₃)₂</td><td>Dimethylbenzene</td></tr>
+          <tr><td>Styrene</td><td class="mono">C₆H₅CH=CH₂</td><td>Ethenylbenzene</td></tr>
+          <tr><td>Aniline</td><td class="mono">C₆H₅NH₂</td><td>Aminobenzene</td></tr>
+          <tr><td>Phenol</td><td class="mono">C₆H₅OH</td><td>Hydroxybenzene</td></tr>
+          <tr><td>Benzaldehyde</td><td class="mono">C₆H₅CHO</td><td>Benzenecarbaldehyde</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h4>Electrophilic Substitution Reactions</h4>
+      <div class="rxn">C₆H₆ + Cl₂ → C₆H₅Cl + HCl <span class="cond">Halogenation — AlCl₃ or FeCl₃ catalyst (Lewis acid — generates Cl⁺ electrophile)</span></div>
+      <div class="rxn">C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O <span class="cond">Nitration — conc. HNO₃ + conc. H₂SO₄, 50°C (generates NO₂⁺ nitronium ion)</span></div>
+      <div class="rxn">C₆H₆ + CH₃Cl → C₆H₅CH₃ + HCl <span class="cond">Friedel-Crafts alkylation — AlCl₃ catalyst</span></div>
+      <div class="rxn">C₆H₆ + CH₃COCl → C₆H₅COCH₃ + HCl <span class="cond">Friedel-Crafts acylation — AlCl₃ catalyst → acetophenone (methyl phenyl ketone)</span></div>
+      <div class="rxn">C₆H₆ + H₂SO₄ → C₆H₅SO₃H + H₂O <span class="cond">Sulfonation — fuming H₂SO₄ (oleum) → benzenesulphonic acid (reversible)</span></div>
+      <div class="callout rose mt2">
+        <div class="callout-title">Directing Effects</div>
+        <p>Substituents already on the ring direct incoming groups to specific positions:</p>
+        <ul>
+          <li><strong>Ortho/para directors (activators):</strong> –OH, –NH₂, –CH₃, –OCH₃ (electron-donating)</li>
+          <li><strong>Meta directors (deactivators):</strong> –NO₂, –COOH, –CHO, –CN, –SO₃H (electron-withdrawing)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ ALKANOLS ═══════════════════════════════════ -->
+<section class="series reveal" id="alkanols">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">05</span>
+    <div class="series-head-text">
+      <div class="tag">Hydroxyl Compounds ✦ KEY SERIES</div>
+      <h2><em>Alkanols</em> (Alcohols)</h2>
+      <p>Contain the –OH (hydroxyl) group. Highly versatile — can be oxidised, dehydrated, esterified. Classified as primary, secondary, or tertiary based on substitution.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">General Formula</div><div class="fb-val">CₙH₂ₙ₊₁OH</div></div>
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">–OH (hydroxyl)</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-anol / -ol</div></div>
+    <div class="fb-item"><div class="fb-label">Boiling Point</div><div class="fb-val">High (H-bonding)</div></div>
+    <div class="fb-item"><div class="fb-label">Solubility</div><div class="fb-val">Short chains miscible with water</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Type</th><th>bp</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Methanol</td><td class="mono">CH₃OH</td><td><span class="tag-green">1°</span></td><td>65°C</td><td>Industrial solvent; TOXIC — causes blindness</td></tr>
+      <tr><td>2</td><td>Ethanol</td><td class="mono">C₂H₅OH</td><td><span class="tag-green">1°</span></td><td>78°C</td><td>Alcoholic beverages; fuel (bioethanol); antiseptic</td></tr>
+      <tr><td>3</td><td>Propan-1-ol</td><td class="mono">CH₃CH₂CH₂OH</td><td><span class="tag-green">1°</span></td><td>97°C</td><td>–OH at C1</td></tr>
+      <tr><td>3</td><td>Propan-2-ol</td><td class="mono">CH₃CHOHCH₃</td><td><span class="tag-amber">2°</span></td><td>82°C</td><td>–OH at C2; isopropanol/rubbing alcohol</td></tr>
+      <tr><td>4</td><td>Butan-1-ol</td><td class="mono">CH₃(CH₂)₃OH</td><td><span class="tag-green">1°</span></td><td>118°C</td><td>Solvent; nail polish remover</td></tr>
+      <tr><td>4</td><td>Butan-2-ol</td><td class="mono">CH₃CHOHCH₂CH₃</td><td><span class="tag-amber">2°</span></td><td>100°C</td><td>Chiral molecule</td></tr>
+      <tr><td>4</td><td>2-methylpropan-2-ol</td><td class="mono">(CH₃)₃COH</td><td><span class="tag-rose">3°</span></td><td>83°C</td><td>Cannot be easily oxidised</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">Classification: Primary, Secondary, Tertiary</h3>
+  <div class="grid3 mt1">
+    <div class="card">
+      <div class="tag-green" style="margin-bottom:0.5rem">Primary (1°)</div>
+      <p class="body">–OH carbon bonded to <strong>one</strong> other carbon (or none in methanol). e.g. CH₃CH₂OH</p>
+      <p class="body">Oxidised → <strong>aldehyde</strong> → <strong>carboxylic acid</strong> (with excess oxidant)</p>
+    </div>
+    <div class="card">
+      <div class="tag-amber" style="margin-bottom:0.5rem">Secondary (2°)</div>
+      <p class="body">–OH carbon bonded to <strong>two</strong> other carbons. e.g. (CH₃)₂CHOH</p>
+      <p class="body">Oxidised → <strong>ketone</strong> only (cannot be further oxidised easily)</p>
+    </div>
+    <div class="card">
+      <div class="tag-rose" style="margin-bottom:0.5rem">Tertiary (3°)</div>
+      <p class="body">–OH carbon bonded to <strong>three</strong> other carbons. e.g. (CH₃)₃COH</p>
+      <p class="body"><strong>Not oxidised</strong> by K₂Cr₂O₇ under normal conditions. Lucas test fastest.</p>
+    </div>
+  </div>
+
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Oxidation of Alcohols</h4>
+      <p class="body">Oxidising agent: <strong class="hl">K₂Cr₂O₇/H₂SO₄ (acidified dichromate)</strong> — orange → green on oxidation. Or KMnO₄ (purple → colourless).</p>
+      <div class="rxn">Primary: RCH₂OH → RCHO → RCOOH <span class="cond">K₂Cr₂O₇/H₂SO₄ → distil off aldehyde immediately for first step; reflux for acid</span></div>
+      <div class="rxn">Secondary: RCHOHR' → RCOR' <span class="cond">Gives ketone — no further oxidation (no H on carbonyl C)</span></div>
+      <div class="rxn">Tertiary: R₃COH → No reaction <span class="cond">Cannot be easily oxidised — no H on the C bearing –OH</span></div>
+      <div class="callout amber mt1">
+        <div class="callout-title">Lucas Test (distinguishes 1°, 2°, 3°)</div>
+        <p>Reagent: ZnCl₂ / conc. HCl at room temperature</p>
+        <ul>
+          <li><strong>Tertiary:</strong> Immediate turbidity (cloudiness) — within seconds</li>
+          <li><strong>Secondary:</strong> Turbidity after 5 minutes</li>
+          <li><strong>Primary:</strong> No turbidity at room temp (reacts only on heating)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Other Key Reactions</h4>
+      <div class="rxn">ROH + RCOOH ⇌ RCOOR' + H₂O <span class="cond">Esterification — conc. H₂SO₄ catalyst, heat; reversible equilibrium</span></div>
+      <div class="rxn">CH₃CH₂OH → CH₂=CH₂ + H₂O <span class="cond">Dehydration — conc. H₂SO₄, 170°C → alkene (elimination)</span></div>
+      <div class="rxn">2CH₃CH₂OH → CH₃CH₂OCH₂CH₃ + H₂O <span class="cond">Intermolecular dehydration at 140°C → ether (diethyl ether)</span></div>
+      <div class="rxn">ROH + Na → RONa + ½H₂ <span class="cond">Reaction with sodium metal — less vigorous than Na + H₂O; produces alkoxide salt</span></div>
+      <div class="rxn">ROH + PCl₅ → RCl + POCl₃ + HCl <span class="cond">Conversion to halogenoalkane — produces misty fumes of HCl</span></div>
+      <div class="callout green mt1">
+        <div class="callout-title">Production of Ethanol</div>
+        <ul>
+          <li><strong>Fermentation:</strong> C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (yeast, 30–40°C, anaerobic, batch process)</li>
+          <li><strong>Hydration of ethene:</strong> CH₂=CH₂ + H₂O → C₂H₅OH (H₃PO₄, 300°C, 60 atm, continuous)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ ALDEHYDES ═══════════════════════════════════ -->
+<section class="series reveal" id="aldehydes">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">06</span>
+    <div class="series-head-text">
+      <div class="tag">Carbonyl Compounds</div>
+      <h2><em>Aldehydes</em></h2>
+      <p>Contain the –CHO group at the <em>end</em> of a carbon chain. The carbonyl carbon is bonded to at least one H. Aldehydes are readily oxidised and can reduce other species.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">General Formula</div><div class="fb-val">CₙH₂ₙO (RCHO)</div></div>
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">–CHO (at chain end)</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-al</div></div>
+    <div class="fb-item"><div class="fb-label">Bond in C=O</div><div class="fb-val">σ + π (sp² carbon)</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Common Name</th><th>bp</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Methanal</td><td class="mono">HCHO</td><td>Formaldehyde</td><td>−19°C</td><td>Disinfectant; preservative; makes bakelite</td></tr>
+      <tr><td>2</td><td>Ethanal</td><td class="mono">CH₃CHO</td><td>Acetaldehyde</td><td>21°C</td><td>Made by oxidising ethanol or Wacker process</td></tr>
+      <tr><td>3</td><td>Propanal</td><td class="mono">CH₃CH₂CHO</td><td>Propionaldehyde</td><td>49°C</td><td>—</td></tr>
+      <tr><td>4</td><td>Butanal</td><td class="mono">CH₃CH₂CH₂CHO</td><td>Butyraldehyde</td><td>75°C</td><td>—</td></tr>
+      <tr><td>5</td><td>Pentanal</td><td class="mono">CH₃(CH₂)₃CHO</td><td>Valeraldehyde</td><td>103°C</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Reactions of Aldehydes</h4>
+      <div class="rxn">RCHO + [O] → RCOOH <span class="cond">Oxidation — K₂Cr₂O₇/H₂SO₄ (orange → green) or KMnO₄</span></div>
+      <div class="rxn">RCHO + 2[H] → RCH₂OH <span class="cond">Reduction — NaBH₄ (mild) or LiAlH₄ (strong) → primary alcohol</span></div>
+      <div class="rxn">RCHO + HCN → RCH(OH)CN <span class="cond">Nucleophilic addition of HCN → cyanohydrin (new C–C bond, chiral centre formed)</span></div>
+      <div class="rxn">RCHO + 2,4-DNPH → orange ppt <span class="cond">Brady's test — identifies carbonyl group (both aldehydes AND ketones)</span></div>
+    </div>
+    <div class="card">
+      <h4>Distinguishing Aldehydes from Ketones</h4>
+      <div class="callout amber">
+        <div class="callout-title">Tollens' Reagent (Silver Mirror Test)</div>
+        <p>Ammoniacal silver nitrate [Ag(NH₃)₂]⁺OH⁻ — only ALDEHYDES produce a silver mirror (reduced to Ag metal). Ketones do NOT react.</p>
+        <div class="rxn" style="margin-top:8px">RCHO + 2[Ag(NH₃)₂]⁺ → RCOO⁻ + 2Ag(s) + 4NH₃ + H₂O <span class="cond">Silver mirror deposits on inner glass wall</span></div>
+      </div>
+      <div class="callout rose mt2">
+        <div class="callout-title">Fehling's Solution (also distinguishes)</div>
+        <p>Deep blue Cu²⁺ solution → brick-red Cu₂O precipitate with aldehydes. Ketones do NOT react. (Fehling's A = CuSO₄; Fehling's B = NaOH + sodium potassium tartrate)</p>
+      </div>
+      <div class="callout blue mt1">
+        <div class="callout-title">Iodoform Test (CHI₃ yellow precipitate)</div>
+        <p>Positive for: ethanal (CH₃CHO), methyl ketones (CH₃COR), and ethanol (oxidised in situ to ethanal). A yellow precipitate of CHI₃ forms with distinctive antiseptic smell.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ KETONES ═══════════════════════════════════ -->
+<section class="series reveal" id="ketones">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">07</span>
+    <div class="series-head-text">
+      <div class="tag">Carbonyl Compounds</div>
+      <h2><em>Ketones</em></h2>
+      <p>Contain the C=O group <em>within</em> the carbon chain — flanked by two carbon groups (R and R'). Cannot be oxidised further under normal conditions.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">General Formula</div><div class="fb-val">CₙH₂ₙO (RCOR')</div></div>
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">C=O (within chain)</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-one / -anone</div></div>
+    <div class="fb-item"><div class="fb-label">Minimum C</div><div class="fb-val">3 (propanone)</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Common Name</th><th>bp</th></tr></thead>
+    <tbody>
+      <tr><td>3</td><td>Propanone</td><td class="mono">CH₃COCH₃</td><td>Acetone</td><td>56°C</td></tr>
+      <tr><td>4</td><td>Butan-2-one</td><td class="mono">CH₃COC₂H₅</td><td>Methyl ethyl ketone (MEK)</td><td>80°C</td></tr>
+      <tr><td>5</td><td>Pentan-2-one</td><td class="mono">CH₃CO(CH₂)₂CH₃</td><td>Methyl propyl ketone</td><td>102°C</td></tr>
+      <tr><td>5</td><td>Pentan-3-one</td><td class="mono">C₂H₅COC₂H₅</td><td>Diethyl ketone</td><td>102°C</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Reactions of Ketones</h4>
+      <div class="rxn">RCOR' + 2[H] → RCHOHR' <span class="cond">Reduction — NaBH₄ or LiAlH₄ → secondary alcohol</span></div>
+      <div class="rxn">RCOR' + HCN → RC(OH)(CN)R' <span class="cond">Nucleophilic addition — gives a cyanohydrin with chiral centre</span></div>
+      <div class="rxn">RCOR' + 2,4-DNPH → orange/yellow ppt <span class="cond">Brady's reagent — confirms carbonyl (same as aldehydes)</span></div>
+      <div class="callout rose mt1">
+        <div class="callout-title">What Ketones Do NOT Do</div>
+        <ul>
+          <li>Do NOT react with Tollens' reagent (no silver mirror)</li>
+          <li>Do NOT reduce Fehling's solution (no brick-red ppt)</li>
+          <li>Are NOT easily oxidised (no H on carbonyl C)</li>
+          <li>Iodoform test: only methyl ketones (CH₃COR) test positive</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Nucleophilic Addition Mechanism</h4>
+      <p class="body">The C=O bond is polarised: δ+C=Oδ−. Nucleophiles attack the electrophilic carbonyl carbon.</p>
+      <div class="rxn">Step 1: Nu⁻ attacks δ+C → forms alkoxide intermediate</div>
+      <div class="rxn">Step 2: Alkoxide picks up H⁺ from solvent → alcohol product</div>
+      <div class="callout green mt2">
+        <div class="callout-title">Uses of Ketones</div>
+        <ul>
+          <li><strong>Propanone (acetone):</strong> Paint stripper, nail polish remover, solvent for polymers</li>
+          <li><strong>Cyclohexanone:</strong> Nylon manufacture via Beckmann rearrangement</li>
+          <li><strong>MEK:</strong> Industrial solvent for adhesives, coatings</li>
+          <li>Fragrances and flavours (e.g. musks)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ CARBOXYLIC ACIDS ═══════════════════════════════════ -->
+<section class="series reveal" id="carboxylic">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">08</span>
+    <div class="series-head-text">
+      <div class="tag">Carboxyl Group Compounds</div>
+      <h2><em>Carboxylic Acids</em></h2>
+      <p>Contain the –COOH (carboxyl) group. Weak acids — partially dissociate in water. React with bases, carbonates, alcohols, and reactive metals.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">General Formula</div><div class="fb-val">CₙH₂ₙO₂ (RCOOH)</div></div>
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">–COOH</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-anoic acid</div></div>
+    <div class="fb-item"><div class="fb-label">Strength</div><div class="fb-val">Weak acid (Ka ≈ 10⁻⁵)</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Common Name</th><th>bp</th><th>Ka</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Methanoic acid</td><td class="mono">HCOOH</td><td>Formic acid</td><td>101°C</td><td>1.8×10⁻⁴</td></tr>
+      <tr><td>2</td><td>Ethanoic acid</td><td class="mono">CH₃COOH</td><td>Acetic acid</td><td>118°C</td><td>1.8×10⁻⁵</td></tr>
+      <tr><td>3</td><td>Propanoic acid</td><td class="mono">C₂H₅COOH</td><td>Propionic acid</td><td>141°C</td><td>1.3×10⁻⁵</td></tr>
+      <tr><td>4</td><td>Butanoic acid</td><td class="mono">C₃H₇COOH</td><td>Butyric acid</td><td>164°C</td><td>1.5×10⁻⁵</td></tr>
+      <tr><td>16</td><td>Hexadecanoic acid</td><td class="mono">C₁₅H₃₁COOH</td><td>Palmitic acid</td><td>351°C</td><td>—</td></tr>
+      <tr><td>18</td><td>Octadecanoic acid</td><td class="mono">C₁₇H₃₅COOH</td><td>Stearic acid (fat)</td><td>383°C</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Reactions of Carboxylic Acids</h4>
+      <div class="rxn">RCOOH ⇌ RCOO⁻ + H⁺ <span class="cond">Partial dissociation in water — weak acid, equilibrium lies left</span></div>
+      <div class="rxn">RCOOH + NaOH → RCOONa + H₂O <span class="cond">Neutralisation — salt + water</span></div>
+      <div class="rxn">2RCOOH + Na₂CO₃ → 2RCOONa + H₂O + CO₂ <span class="cond">Reaction with carbonate — CO₂ effervescence (fizzing)</span></div>
+      <div class="rxn">RCOOH + Na → RCOONa + ½H₂ <span class="cond">Reaction with metal — H₂ gas evolved</span></div>
+      <div class="rxn">RCOOH + R'OH ⇌ RCOOR' + H₂O <span class="cond">Esterification — conc. H₂SO₄ catalyst, heat</span></div>
+      <div class="rxn">RCOOH + SOCl₂ → RCOCl + SO₂ + HCl <span class="cond">Formation of acyl chloride — more reactive derivative</span></div>
+    </div>
+    <div class="card">
+      <h4>Properties & Structure</h4>
+      <p class="body">Carboxylic acids have very high boiling points because they form <strong class="hl">hydrogen-bonded dimers</strong> — two molecules pair up via two O–H···O hydrogen bonds. This effectively doubles the molecular mass in the vapour phase.</p>
+      <div class="callout green mt1">
+        <div class="callout-title">Why RCOOH bp > ROH (same Mᵣ)</div>
+        <ul>
+          <li>RCOOH forms dimers (2 H-bonds between 2 molecules)</li>
+          <li>ROH forms single H-bonds (1 H per molecule as donor)</li>
+          <li>More energy needed to separate dimers → higher bp</li>
+        </ul>
+      </div>
+      <div class="callout blue mt1">
+        <div class="callout-title">Acidity Order (decreasing acid strength)</div>
+        <ul>
+          <li>Electron-withdrawing groups (–Cl, –F, –NO₂) near COOH → increase acidity (stabilise RCOO⁻)</li>
+          <li>ClCH₂COOH &gt; FCH₂COOH... wait: FCH₂COOH &gt; ClCH₂COOH &gt; BrCH₂COOH &gt; CH₃COOH</li>
+          <li>Electron-donating groups (–CH₃) decrease acidity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ ESTERS ═══════════════════════════════════ -->
+<section class="series reveal" id="esters">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">09</span>
+    <div class="series-head-text">
+      <div class="tag">Ester Group Compounds</div>
+      <h2><em>Esters</em></h2>
+      <p>Formed by condensation of carboxylic acid + alcohol. Pleasant fruity or floral smells. Widely used as flavourings, perfumes, solvents, and plasticisers. Fats and oils are triglycerol esters.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">General Formula</div><div class="fb-val">RCOOR' (CₙH₂ₙO₂)</div></div>
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">–COO– (ester linkage)</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">[alkyl] [alkanoate]</div></div>
+    <div class="fb-item"><div class="fb-label">Smell</div><div class="fb-val">Sweet, fruity, floral</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>Name</th><th>Formula</th><th>From</th><th>Smell</th></tr></thead>
+    <tbody>
+      <tr><td>Methyl methanoate</td><td class="mono">HCOOCH₃</td><td>Methanoic acid + methanol</td><td>Solvent</td></tr>
+      <tr><td>Ethyl ethanoate</td><td class="mono">CH₃COOC₂H₅</td><td>Ethanoic acid + ethanol</td><td>Glue, nail polish remover</td></tr>
+      <tr><td>Pentyl ethanoate</td><td class="mono">CH₃COO(CH₂)₄CH₃</td><td>Ethanoic acid + pentan-1-ol</td><td>Banana 🍌</td></tr>
+      <tr><td>Ethyl butanoate</td><td class="mono">C₃H₇COOC₂H₅</td><td>Butanoic acid + ethanol</td><td>Pineapple 🍍</td></tr>
+      <tr><td>Pentyl pentanoate</td><td class="mono">C₄H₉COOC₅H₁₁</td><td>Pentanoic acid + pentan-1-ol</td><td>Apple 🍎</td></tr>
+      <tr><td>Octyl ethanoate</td><td class="mono">CH₃COO(CH₂)₇CH₃</td><td>Ethanoic acid + octan-1-ol</td><td>Orange 🍊</td></tr>
+      <tr><td>Methyl butanoate</td><td class="mono">C₃H₇COOCH₃</td><td>Butanoic acid + methanol</td><td>Apple/strawberry</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Formation & Hydrolysis</h4>
+      <div class="rxn">RCOOH + R'OH ⇌ RCOOR' + H₂O <span class="cond">Esterification — conc. H₂SO₄ cat., heat, reflux. Equilibrium → need to remove product to shift right</span></div>
+      <div class="rxn">RCOOR' + H₂O ⇌ RCOOH + R'OH <span class="cond">Acid hydrolysis — dilute H₂SO₄, heat — gives acid + alcohol (reversible)</span></div>
+      <div class="rxn">RCOOR' + NaOH → RCOONa + R'OH <span class="cond">Saponification (alkaline hydrolysis) — irreversible; gives sodium carboxylate salt + alcohol. Used in soap-making.</span></div>
+      <div class="callout green mt1">
+        <div class="callout-title">Fats, Oils & Biodiesel</div>
+        <ul>
+          <li><strong>Fats/Oils:</strong> Triglycerides = glycerol + 3 fatty acid chains (ester bonds)</li>
+          <li><strong>Saponification:</strong> Fats + NaOH → glycerol + soap (sodium carboxylate salt)</li>
+          <li><strong>Biodiesel:</strong> Transesterification of vegetable oil with methanol → FAME (fatty acid methyl esters)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h4>IUPAC Naming of Esters</h4>
+      <p class="body">Named as <em>[alkyl from alcohol] [alkanoate from acid]</em></p>
+      <div class="rxn">CH₃COOC₂H₅ = Ethyl ethanoate <span class="cond">C₂H₅ (from ethanol) + CH₃COO (from ethanoic acid)</span></div>
+      <div class="rxn">HCOOCH₃ = Methyl methanoate <span class="cond">CH₃ (from methanol) + HCOO (from methanoic acid)</span></div>
+      <div class="callout amber mt2">
+        <div class="callout-title">Properties of Esters</div>
+        <ul>
+          <li>Lower boiling points than equivalent carboxylic acids (no H-bond donation between ester molecules)</li>
+          <li>Polar enough for dipole-dipole; no H-bond donor</li>
+          <li>Good solvents for polar and non-polar substances</li>
+          <li>Slightly soluble in water (short chain); insoluble (long chain)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ HALOGENOALKANES ═══════════════════════════════════ -->
+<section class="series reveal" id="halogenoalkanes">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">10</span>
+    <div class="series-head-text">
+      <div class="tag">Haloalkanes</div>
+      <h2><em>Halogenoalkanes</em></h2>
+      <p>Alkanes with one or more hydrogen atoms replaced by a halogen (F, Cl, Br, I). The C–X bond is polar (δ+C–Xδ−). Undergo substitution and elimination reactions.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">–X (F, Cl, Br, I)</div></div>
+    <div class="fb-item"><div class="fb-label">Prefix</div><div class="fb-val">fluoro-, chloro-, bromo-, iodo-</div></div>
+    <div class="fb-item"><div class="fb-label">Reactivity</div><div class="fb-val">R-I > R-Br > R-Cl > R-F</div></div>
+    <div class="fb-item"><div class="fb-label">Bond Polarity</div><div class="fb-val">δ+C–Xδ− (X = electronegative)</div></div>
+  </div>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Nucleophilic Substitution (SN2 & SN1)</h4>
+      <div class="rxn">R-X + NaOH(aq) → R-OH + NaX <span class="cond">→ Alcohol. NaOH acts as nucleophile (OH⁻). Primary: SN2 mechanism</span></div>
+      <div class="rxn">R-X + NaCN → R-CN + NaX <span class="cond">→ Nitrile. Chain elongated by 1C — useful in synthesis</span></div>
+      <div class="rxn">R-X + NH₃ (excess) → R-NH₂ + HX <span class="cond">→ Primary amine. (further reaction possible → 2°, 3° amine, quaternary ammonium)</span></div>
+      <div class="rxn">R-X + NaOR' → R-OR' + NaX <span class="cond">→ Ether. Williamson ether synthesis</span></div>
+      <div class="rxn">R-X + AgNO₃(ethanol) → AgX↓ + ... <span class="cond">Test for halogens — precipitate colour: AgF (white), AgCl (white), AgBr (pale yellow), AgI (yellow)</span></div>
+      <div class="callout amber mt1">
+        <div class="callout-title">SN1 vs SN2 Mechanism</div>
+        <ul>
+          <li><strong>SN2:</strong> Bimolecular. One step. Back-side attack by Nu⁻. Favoured by primary haloalkanes, strong nucleophile, polar aprotic solvent.</li>
+          <li><strong>SN1:</strong> Unimolecular. Two steps: first form carbocation, then Nu attacks. Favoured by tertiary haloalkanes — more stable carbocation.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h4>Elimination Reactions</h4>
+      <div class="rxn">R-CH₂CH₂-X + KOH/ethanol → R-CH=CH₂ + KX + H₂O <span class="cond">Hot ethanolic KOH (not aqueous) — removes HX → alkene (Zaitsev rule: major alkene has more substituents)</span></div>
+      <div class="callout blue mt1">
+        <div class="callout-title">Substitution vs Elimination — Conditions</div>
+        <ul>
+          <li><strong>Aqueous NaOH/KOH, warm → substitution (alcohol)</strong></li>
+          <li><strong>Ethanolic KOH, hot → elimination (alkene)</strong></li>
+          <li>Tertiary halides favour elimination (steric hindrance)</li>
+          <li>Primary halides favour substitution (SN2)</li>
+        </ul>
+      </div>
+      <h4 class="mt2">Reactivity & Bond Strength</h4>
+      <table class="member-table">
+        <thead><tr><th>Bond</th><th>Bond Energy</th><th>Reactivity in SN</th></tr></thead>
+        <tbody>
+          <tr><td>C–F</td><td>485 kJ/mol</td><td><span class="tag-green">Slowest</span></td></tr>
+          <tr><td>C–Cl</td><td>339 kJ/mol</td><td>Moderate</td></tr>
+          <tr><td>C–Br</td><td>284 kJ/mol</td><td>Fast</td></tr>
+          <tr><td>C–I</td><td>218 kJ/mol</td><td><span class="tag-amber">Fastest</span></td></tr>
+        </tbody>
+      </table>
+      <p class="body mt1" style="font-size:12.5px">C–F is very strong → fluoroalkanes very unreactive. CFCs (chlorofluorocarbons) are stable but destroy ozone layer.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ AMINES ═══════════════════════════════════ -->
+<section class="series reveal" id="amines">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">11</span>
+    <div class="series-head-text">
+      <div class="tag">Nitrogen Compounds</div>
+      <h2><em>Amines</em></h2>
+      <p>Derivatives of ammonia (NH₃) where one or more H atoms are replaced by organic groups. Behave as bases (lone pair on N). Fishy smell.</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">–NH₂ (primary)</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-amine / -ylamine</div></div>
+    <div class="fb-item"><div class="fb-label">Character</div><div class="fb-val">Basic (lone pair on N)</div></div>
+    <div class="fb-item"><div class="fb-label">Smell</div><div class="fb-val">Fishy / ammonia-like</div></div>
+  </div>
+  <div class="grid3 mt2">
+    <div class="card">
+      <div class="tag-green" style="margin-bottom:0.5rem">Primary Amine (1°)</div>
+      <p class="body">One alkyl/aryl group on N. General formula: RNH₂</p>
+      <div class="struct-box mt1"><span class="struct-formula">CH₃NH₂</span><span class="struct-iupac">Methylamine · bp −6°C</span></div>
+      <div class="struct-box"><span class="struct-formula">C₂H₅NH₂</span><span class="struct-iupac">Ethylamine · bp 17°C</span></div>
+      <div class="struct-box"><span class="struct-formula">C₆H₅NH₂</span><span class="struct-iupac">Phenylamine (aniline) · bp 184°C</span></div>
+    </div>
+    <div class="card">
+      <div class="tag-amber" style="margin-bottom:0.5rem">Secondary Amine (2°)</div>
+      <p class="body">Two alkyl groups on N. General formula: R₂NH</p>
+      <div class="struct-box mt1"><span class="struct-formula">(CH₃)₂NH</span><span class="struct-iupac">Dimethylamine · bp 7°C</span></div>
+      <div class="struct-box"><span class="struct-formula">(C₂H₅)₂NH</span><span class="struct-iupac">Diethylamine · bp 55°C</span></div>
+    </div>
+    <div class="card">
+      <div class="tag-rose" style="margin-bottom:0.5rem">Tertiary Amine (3°)</div>
+      <p class="body">Three alkyl groups on N. General formula: R₃N</p>
+      <div class="struct-box mt1"><span class="struct-formula">(CH₃)₃N</span><span class="struct-iupac">Trimethylamine · bp 3°C</span></div>
+      <div class="struct-box"><span class="struct-formula">(C₂H₅)₃N</span><span class="struct-iupac">Triethylamine · bp 90°C</span></div>
+    </div>
+  </div>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Reactions of Amines</h4>
+      <div class="rxn">RNH₂ + HCl → RNH₃⁺Cl⁻ <span class="cond">Salt formation — amine as base donates lone pair to H⁺</span></div>
+      <div class="rxn">RNH₂ + H₂O ⇌ RNH₃⁺ + OH⁻ <span class="cond">Weak base equilibrium in water</span></div>
+      <div class="rxn">RNH₂ + RCOOH → RCOONHR + ... <span class="cond">Amide formation with carboxylic acid (dehydration)</span></div>
+      <div class="rxn">RNH₂ + RCOCl → RCONHR + HCl <span class="cond">Faster amide formation with acyl chloride</span></div>
+      <div class="rxn">C₆H₅NH₂ + NaNO₂/HCl (0–5°C) → C₆H₅N₂⁺Cl⁻ <span class="cond">Diazotisation — diazonium salt used in azo dye synthesis</span></div>
+    </div>
+    <div class="card">
+      <h4>Basicity of Amines</h4>
+      <p class="body">Basic strength depends on availability of the lone pair on N.</p>
+      <div class="callout amber">
+        <div class="callout-title">Order of Basicity (aqueous)</div>
+        <p>Secondary &gt; Primary &gt; Ammonia &gt; Aromatic amine</p>
+        <ul>
+          <li>Alkyl groups (electron-donating) increase electron density on N → more basic</li>
+          <li>Aromatic ring (electron-withdrawing by delocalisation) reduces lone pair availability → <em>less basic than NH₃</em></li>
+          <li>Aniline pKb = 9.4 vs NH₃ pKb = 4.7 → aniline far weaker base</li>
+        </ul>
+      </div>
+      <h4 class="mt2">Preparation of Amines</h4>
+      <div class="rxn">RX + excess NH₃ → RNH₂ + HX <span class="cond">Halogenoalkane + ammonia (sealed tube) — nucleophilic substitution</span></div>
+      <div class="rxn">RCN + 2H₂ → RCH₂NH₂ <span class="cond">Reduction of nitrile — LiAlH₄ or H₂/Ni catalyst</span></div>
+      <div class="rxn">C₆H₅NO₂ + 3H₂ → C₆H₅NH₂ + 2H₂O <span class="cond">Reduction of nitrobenzene — Sn/HCl, then NaOH → aniline</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ AMIDES ═══════════════════════════════════ -->
+<section class="series reveal" id="amides">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">12</span>
+    <div class="series-head-text">
+      <div class="tag">Nitrogen-Carbonyl Compounds</div>
+      <h2><em>Amides</em></h2>
+      <p>Contain the –CONH₂ (amide) functional group. Formed by reaction of carboxylic acid (or acyl chloride) with amine. Key component of proteins and polyamide polymers (nylon).</p>
+    </div>
+  </div>
+  <div class="formula-bar">
+    <div class="fb-item"><div class="fb-label">Functional Group</div><div class="fb-val">–CONH₂</div></div>
+    <div class="fb-item"><div class="fb-label">Suffix</div><div class="fb-val">-amide</div></div>
+    <div class="fb-item"><div class="fb-label">Character</div><div class="fb-val">Nearly neutral (very weak base)</div></div>
+    <div class="fb-item"><div class="fb-label">Boiling Point</div><div class="fb-val">High (H-bonding)</div></div>
+  </div>
+  <table class="member-table">
+    <thead><tr><th>Name</th><th>Formula</th><th>bp</th><th>From</th></tr></thead>
+    <tbody>
+      <tr><td>Methanamide</td><td class="mono">HCONH₂</td><td>193°C</td><td>Methanoic acid + NH₃</td></tr>
+      <tr><td>Ethanamide</td><td class="mono">CH₃CONH₂</td><td>222°C</td><td>Ethanoic acid + NH₃</td></tr>
+      <tr><td>Propanamide</td><td class="mono">C₂H₅CONH₂</td><td>213°C</td><td>Propanoic acid + NH₃</td></tr>
+      <tr><td>N-methylethanamide</td><td class="mono">CH₃CONHCH₃</td><td>206°C</td><td>Ethanoic acid + methylamine</td></tr>
+      <tr><td>N,N-dimethylethanamide (DMA)</td><td class="mono">CH₃CON(CH₃)₂</td><td>166°C</td><td>Ethanoic acid + dimethylamine</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Formation of Amides</h4>
+      <div class="rxn">RCOOH + NH₃ → RCOONH₄⁺ → RCONH₂ + H₂O <span class="cond">With ammonia — heat ammonium salt to drive off water</span></div>
+      <div class="rxn">RCOCl + NH₃ → RCONH₂ + HCl <span class="cond">Acyl chloride + ammonia — vigorous reaction, no catalyst needed</span></div>
+      <div class="rxn">RCOCl + RNH₂ → RCONHR + HCl <span class="cond">Substituted (N-alkyl) amide — secondary amide</span></div>
+      <div class="rxn">(RCO)₂O + NH₃ → RCONH₂ + RCOOH <span class="cond">Acid anhydride + ammonia — milder, less corrosive than acyl chloride</span></div>
+    </div>
+    <div class="card">
+      <h4>Hydrolysis & Reduction</h4>
+      <div class="rxn">RCONH₂ + H₂O + H⁺ → RCOOH + NH₄⁺ <span class="cond">Acid hydrolysis — dilute HCl, reflux → carboxylic acid + ammonium salt</span></div>
+      <div class="rxn">RCONH₂ + NaOH → RCOONa + NH₃ <span class="cond">Alkaline hydrolysis — sodium carboxylate salt + ammonia gas</span></div>
+      <div class="rxn">RCONH₂ + LiAlH₄ → RCH₂NH₂ <span class="cond">Reduction — gives primary amine (extends chain)</span></div>
+      <div class="callout violet mt1">
+        <div class="callout-title">The Amide Bond in Biology</div>
+        <p>Peptide bonds (–CONH–) linking amino acids in proteins are amide bonds. Each bond has partial double bond character (resonance) → planar, unable to freely rotate → controls protein secondary structure. Nylon-6,6 and Kevlar are synthetic polyamides.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ POLYMERS ═══════════════════════════════════ -->
+<section class="series reveal" id="polymers">
+<div class="container">
+  <div class="series-header">
+    <span class="series-num">13</span>
+    <div class="series-head-text">
+      <div class="tag">Macromolecules</div>
+      <h2><em>Polymers</em></h2>
+      <p>Very large molecules (macromolecules) made by joining many small monomer units. Two main types: Addition (no by-product) and Condensation (small molecule lost).</p>
+    </div>
+  </div>
+  <div class="grid2 mt2">
+    <div class="card">
+      <h4>Addition Polymers</h4>
+      <p class="body">Monomers are alkenes (C=C). The π bond breaks and monomers join — <strong>no atoms are lost</strong>. Repeat unit = monomer unit.</p>
+      <table class="member-table">
+        <thead><tr><th>Polymer</th><th>Monomer</th><th>Repeat Unit</th><th>Uses</th></tr></thead>
+        <tbody>
+          <tr><td>Poly(ethene) LDPE/HDPE</td><td class="mono">CH₂=CH₂</td><td class="mono">–CH₂CH₂–</td><td>Bags, bottles</td></tr>
+          <tr><td>Poly(propene) PP</td><td class="mono">CH₂=CHCH₃</td><td class="mono">–CH₂CH(CH₃)–</td><td>Carpets, ropes, crates</td></tr>
+          <tr><td>PVC</td><td class="mono">CH₂=CHCl</td><td class="mono">–CH₂CHCl–</td><td>Pipes, flooring, cables</td></tr>
+          <tr><td>PTFE (Teflon)</td><td class="mono">CF₂=CF₂</td><td class="mono">–CF₂CF₂–</td><td>Non-stick cookware</td></tr>
+          <tr><td>Polystyrene PS</td><td class="mono">CH₂=CHC₆H₅</td><td class="mono">–CH₂CH(C₆H₅)–</td><td>Packaging, cups</td></tr>
+          <tr><td>Perspex (PMMA)</td><td class="mono">CH₂=C(CH₃)COOCH₃</td><td>—</td><td>Windows, lenses</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h4>Condensation Polymers</h4>
+      <p class="body">Formed from bifunctional monomers. Each bond formation releases a small molecule — <strong>H₂O</strong> (polyesters, polyamides) or <strong>HCl</strong>. Two types of monomer OR one bifunctional monomer.</p>
+      <table class="member-table">
+        <thead><tr><th>Polymer</th><th>Monomers</th><th>Linkage</th><th>By-product</th></tr></thead>
+        <tbody>
+          <tr><td>Nylon-6,6</td><td class="mono">Hexanedioic acid + hexane-1,6-diamine</td><td>–CONH–</td><td>H₂O</td></tr>
+          <tr><td>Nylon-6</td><td class="mono">Caprolactam (ring opening)</td><td>–CONH–</td><td>None</td></tr>
+          <tr><td>Terylene (PET)</td><td class="mono">Ethane-1,2-diol + benzene-1,4-dicarboxylic acid</td><td>–COO–</td><td>H₂O</td></tr>
+          <tr><td>Kevlar</td><td class="mono">Benzene-1,4-diamine + benzene-1,4-dicarboxylic acid</td><td>–CONH–</td><td>H₂O</td></tr>
+        </tbody>
+      </table>
+      <div class="callout rose mt2">
+        <div class="callout-title">Disposal Issues</div>
+        <ul>
+          <li>Addition polymers: non-biodegradable (no functional groups for attack)</li>
+          <li>Condensation polymers: can be hydrolysed (more biodegradable potential)</li>
+          <li>Solutions: recycling, incineration (energy recovery), biodegradable polymers (PLA)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════ TEST SECTION ═══════════════════════════════════ -->
+<section id="test">
+<div class="container">
+  <div class="test-hero">
+    <h2>Organic Chemistry <em>Test</em></h2>
+    <p>110 questions covering all homologous series. Choose a category or take the full test.</p>
+  </div>
+
+  <div id="test-setup">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <p style="font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem">Choose Category</p>
+      <div class="test-controls" id="cat-btns">
+        <button class="test-ctrl-btn selected" data-cat="all">All Topics (110)</button>
+        <button class="test-ctrl-btn" data-cat="alkanes">Alkanes</button>
+        <button class="test-ctrl-btn" data-cat="alkenes">Alkenes</button>
+        <button class="test-ctrl-btn" data-cat="alkynes">Alkynes</button>
+        <button class="test-ctrl-btn" data-cat="arenes">Arenes</button>
+        <button class="test-ctrl-btn" data-cat="alkanols">Alkanols</button>
+        <button class="test-ctrl-btn" data-cat="aldehydes">Aldehydes</button>
+        <button class="test-ctrl-btn" data-cat="ketones">Ketones</button>
+        <button class="test-ctrl-btn" data-cat="carboxylic">Carboxylic Acids</button>
+        <button class="test-ctrl-btn" data-cat="esters">Esters</button>
+        <button class="test-ctrl-btn" data-cat="halogenoalkanes">Halogenoalkanes</button>
+        <button class="test-ctrl-btn" data-cat="amines">Amines</button>
+        <button class="test-ctrl-btn" data-cat="amides">Amides</button>
+        <button class="test-ctrl-btn" data-cat="polymers">Polymers</button>
+      </div>
+    </div>
+    <button class="start-btn" id="start-quiz-btn">Start Test →</button>
+  </div>
+
+  <div id="quiz-area">
+    <div class="quiz-progress-bar-wrap"><div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div></div>
+    <div class="quiz-status">
+      <span id="quiz-counter">Question 1 of 10</span>
+      <span id="quiz-score-live">Score: 0</span>
+    </div>
+    <div id="quiz-questions-container"></div>
+    <div class="quiz-nav">
+      <button class="q-nav-btn" id="prev-btn" onclick="navigate(-1)" disabled>← Previous</button>
+      <span id="quiz-dot-counter" style="font-family:var(--font-m);font-size:12px;color:var(--muted)"></span>
+      <button class="q-nav-btn primary" id="next-btn" onclick="navigate(1)">Next →</button>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <button class="start-btn" id="submit-all-btn" style="display:none;background:var(--amber2)" onclick="showResults()">Submit All Answers →</button>
+    </div>
+  </div>
+
+  <div id="results-area">
+    <div class="result-score-box">
+      <div class="result-big" id="res-fraction"></div>
+      <div class="result-label" id="res-percent"></div>
+      <div class="result-grade" id="res-grade"></div>
+    </div>
+    <div class="result-cats" id="res-cats"></div>
+    <div style="text-align:center;margin:2rem 0">
+      <button class="start-btn" onclick="resetTest()" style="margin:0 auto;display:inline-block">↺ Take Another Test</button>
+    </div>
+    <div class="result-review">
+      <h3 style="font-family:var(--font-d);font-size:1.3rem;margin-bottom:1rem;color:var(--text)">Full Review — All Questions</h3>
+      <div id="res-review"></div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<footer style="background:var(--text);color:#fff;padding:2.5rem;text-align:center;font-family:var(--font-b);font-size:13px;line-height:1.7">
+  <div style="font-family:var(--font-d);font-size:1.5rem;font-style:italic;margin-bottom:0.5rem">OrganicChem — Complete Tutor</div>
+  <div style="opacity:0.5">13 Homologous Series · 110 Practice Questions · Full Reactions & Mechanisms</div>
+</footer>
+
+</div><!-- end .page -->
+
+
+<script>
+// ═══════════════ QUESTION BANK (110 questions) ═══════════════
+const QUESTIONS = [
+  // ALKANES (10)
+  {cat:'alkanes',q:'What is the general formula for alkanes?',opts:['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙH₂ₙ₊₁'],ans:1,exp:'Alkanes are saturated hydrocarbons with formula CₙH₂ₙ₊₂. E.g. methane CH₄ (n=1): 2(1)+2 = 4 hydrogens.'},
+  {cat:'alkanes',q:'How many carbon atoms does butane have?',opts:['2','3','4','5'],ans:2,exp:'But- prefix = 4 carbons. Methane=1, Ethane=2, Propane=3, Butane=4.'},
+  {cat:'alkanes',q:'What type of reaction do alkanes undergo with halogens in UV light?',opts:['Addition','Elimination','Free radical substitution','Electrophilic addition'],ans:2,exp:'UV light homolytically breaks Cl–Cl → Cl radicals → chain reaction with alkane (initiation, propagation, termination).'},
+  {cat:'alkanes',q:'What is the molecular formula of propane?',opts:['C₂H₆','C₃H₈','C₄H₁₀','C₃H₆'],ans:1,exp:'Propane: n=3, so 2(3)+2 = 8 hydrogens → C₃H₈.'},
+  {cat:'alkanes',q:'Alkanes are described as which type of compound?',opts:['Unsaturated','Aromatic','Saturated','Polar'],ans:2,exp:'Saturated = only single C–C and C–H bonds; no double or triple bonds.'},
+  {cat:'alkanes',q:'What bond angle is found around carbon atoms in alkanes?',opts:['90°','109.5°','120°','180°'],ans:1,exp:'sp³ hybridised carbon → tetrahedral geometry → 109.5° bond angles.'},
+  {cat:'alkanes',q:'Complete combustion of methane gives:',opts:['CO only','H₂O only','CO₂ and H₂O','CO₂ only'],ans:2,exp:'CH₄ + 2O₂ → CO₂ + 2H₂O. Complete combustion (excess O₂) always gives CO₂ and H₂O.'},
+  {cat:'alkanes',q:'What is the IUPAC name for CH₃CH₂CH₃?',opts:['Methane','Ethane','Propane','Butane'],ans:2,exp:'3 carbon chain → prop- + ane = propane.'},
+  {cat:'alkanes',q:'Branched alkane isomers have _____ boiling points than straight-chain isomers of same formula:',opts:['Higher','Lower','The same','Variable'],ans:1,exp:'Branching reduces surface area → weaker London dispersion forces → lower boiling point.'},
+  {cat:'alkanes',q:'Which alkane is a gas at room temperature (25°C)?',opts:['Pentane','Hexane','Methane','Decane'],ans:2,exp:'C₁–C₄ alkanes are gases at room temperature. Methane (C₁) bp = −161°C.'},
+
+  // ALKENES (10)
+  {cat:'alkenes',q:'What is the general formula for alkenes?',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙH₂ₙ₊₁OH'],ans:1,exp:'CₙH₂ₙ — each double bond removes 2 H compared to alkane formula.'},
+  {cat:'alkenes',q:'What reagent in aqueous solution is decolourised by alkenes?',opts:['Litmus solution','Bromine water','Limewater','Universal indicator'],ans:1,exp:'Alkenes add Br₂ across the double bond → orange/brown bromine water decolourises. This is the standard TEST for alkenes.'},
+  {cat:'alkenes',q:'The molecular formula of ethene is:',opts:['C₂H₂','C₂H₄','C₂H₆','CH₄'],ans:1,exp:'Ethene: n=2, CₙH₂ₙ → C₂H₄. Structure: CH₂=CH₂.'},
+  {cat:'alkenes',q:'Alkenes undergo which type of reaction with H₂?',opts:['Substitution','Elimination','Addition','Oxidation'],ans:2,exp:'Hydrogenation: CH₂=CH₂ + H₂ → CH₃CH₃. The H₂ adds across the double bond. Ni catalyst, 150°C.'},
+  {cat:'alkenes',q:'Markovnikov\'s rule states that when HX adds to an asymmetric alkene:',opts:['X goes to the less substituted C','H goes to the less substituted C','H goes to the more substituted C','X goes to the more substituted C'],ans:1,exp:'H adds to C with more H already attached (less substituted), X to the more substituted C — forms the more stable carbocation intermediate.'},
+  {cat:'alkenes',q:'What product forms when ethene reacts with Cl₂?',opts:['Chloroethane','1,2-dichloroethane','Dichloromethane','Tetrachloroethane'],ans:1,exp:'CH₂=CH₂ + Cl₂ → CH₂ClCH₂Cl (1,2-dichloroethane). Electrophilic addition.'},
+  {cat:'alkenes',q:'Poly(ethene) is made by which type of reaction?',opts:['Condensation polymerisation','Free radical substitution','Addition polymerisation','Esterification'],ans:2,exp:'n CH₂=CH₂ → [–CH₂–CH₂–]ₙ. No atoms lost. The π bond breaks and monomers add together.'},
+  {cat:'alkenes',q:'What is the bond angle around the C=C in alkenes?',opts:['90°','109.5°','120°','180°'],ans:2,exp:'sp² hybridisation → trigonal planar → 120° bond angles around each double bond carbon.'},
+  {cat:'alkenes',q:'cis and trans isomers in alkenes arise because of:',opts:['Rotation around C–C single bond','Restricted rotation around C=C double bond','Different chain lengths','Different functional groups'],ans:1,exp:'The π bond prevents rotation → fixed orientation of groups → geometric isomers (cis/trans).'},
+  {cat:'alkenes',q:'Hydration of ethene (to make ethanol industrially) uses which conditions?',opts:['H₃PO₄ catalyst, 300°C, 60 atm','NaOH, room temp','Br₂/H₂O, UV light','ZnCl₂, 200°C'],ans:0,exp:'CH₂=CH₂ + H₂O → C₂H₅OH. Conditions: conc. H₃PO₄ (or H₂SO₄) catalyst, 300°C, 60 atm steam.'},
+
+  // ALKYNES (8)
+  {cat:'alkynes',q:'What is the general formula for alkynes?',opts:['CₙH₂ₙ','CₙH₂ₙ₋₂','CₙH₂ₙ₊₂','CₙHₙ'],ans:1,exp:'CₙH₂ₙ₋₂. Each triple bond removes 4 H compared to alkane. Ethyne C₂H₂: 2(2)−2 = 2.'},
+  {cat:'alkynes',q:'Ethyne (acetylene) has the molecular formula:',opts:['C₂H₄','C₂H₂','C₃H₄','CH₂'],ans:1,exp:'Ethyne: n=2, CₙH₂ₙ₋₂ → C₂H₂. Structure: HC≡CH.'},
+  {cat:'alkynes',q:'The bond angle at the triple bond carbon in alkynes is:',opts:['90°','109.5°','120°','180°'],ans:3,exp:'sp hybridisation → linear geometry → 180° bond angles. HC≡CH is completely linear.'},
+  {cat:'alkynes',q:'Which gas is used in oxyacetylene welding?',opts:['Methane','Ethene','Ethyne (acetylene)','Propyne'],ans:2,exp:'Ethyne + O₂ produces one of the hottest chemical flames (~3500°C), used for cutting/welding metals.'},
+  {cat:'alkynes',q:'Addition of water to ethyne in presence of H₂SO₄/HgSO₄ gives:',opts:['Ethanol','Ethanal','Ethanoic acid','Diethyl ether'],ans:1,exp:'HC≡CH + H₂O → [CH₂=CHOH enol] → CH₃CHO ethanal. Markovnikov addition; tautomerises to aldehyde.'},
+  {cat:'alkynes',q:'Lindlar\'s catalyst is used to convert an alkyne to:',opts:['An alkane','A cis-alkene','A trans-alkene','An alcohol'],ans:1,exp:'H₂/Lindlar\'s catalyst (Pd/CaCO₃/Pb) gives cis (Z) alkene — selective syn addition of H₂.'},
+  {cat:'alkynes',q:'Terminal alkynes (R–C≡C–H) are weakly acidic because:',opts:['They contain oxygen','sp-hybridised C pulls electron density from C–H bond','They have low molecular mass','The triple bond is polar'],ans:1,exp:'sp C has 50% s-character → highly electronegative → withdraws e⁻ from C–H → proton more easily lost (pKa ~25).'},
+  {cat:'alkynes',q:'What hybridisation do carbon atoms in alkynes have?',opts:['sp³','sp²','sp','sp³d'],ans:2,exp:'Triple bond carbons are sp hybridised. Two unhybridised p orbitals form two π bonds.'},
+
+  // ARENES (8)
+  {cat:'arenes',q:'What is the molecular formula of benzene?',opts:['C₆H₁₄','C₆H₆','C₆H₁₂','C₆H₈'],ans:1,exp:'C₆H₆. Benzene ring with 6 C and 6 H. One H per carbon.'},
+  {cat:'arenes',q:'Benzene predominantly undergoes which type of reaction?',opts:['Addition','Free radical substitution','Electrophilic substitution','Elimination'],ans:2,exp:'Electrophilic substitution preserves the stable aromatic π system. Addition would destroy aromaticity.'},
+  {cat:'arenes',q:'The bond angle in the benzene ring is:',opts:['90°','109.5°','120°','180°'],ans:2,exp:'All carbons sp² hybridised → trigonal planar → 120° C–C–C and H–C–C angles.'},
+  {cat:'arenes',q:'Nitration of benzene requires which reagents?',opts:['HNO₃ only','Conc. HNO₃ + conc. H₂SO₄','Dilute HNO₃','HCl + HNO₃'],ans:1,exp:'The nitrating mixture generates the nitronium ion (NO₂⁺) electrophile: HNO₃ + H₂SO₄ → NO₂⁺ + HSO₄⁻ + H₂O.'},
+  {cat:'arenes',q:'Methylbenzene is also known as:',opts:['Xylene','Toluene','Styrene','Cumene'],ans:1,exp:'Toluene = methylbenzene (C₆H₅CH₃). Common name still widely used in industry.'},
+  {cat:'arenes',q:'The delocalised π system in benzene contains how many electrons?',opts:['3','4','6','8'],ans:2,exp:'6 carbons, each contributing 1 p electron → 6 delocalised π electrons. This satisfies Hückel\'s rule (4n+2, n=1).'},
+  {cat:'arenes',q:'Friedel-Crafts alkylation of benzene requires which catalyst?',opts:['H₂SO₄','AlCl₃ (or FeCl₃)','Ni','Pt'],ans:1,exp:'AlCl₃ is a Lewis acid — it activates the alkyl halide by generating a carbocation or polarised complex (electrophile).'},
+  {cat:'arenes',q:'An ortho/para directing group in benzene is:',opts:['–NO₂','–COOH','–OH','–CHO'],ans:2,exp:'–OH is electron-donating by resonance → activates ring → directs incoming electrophile to ortho and para positions.'},
+
+  // ALKANOLS (12)
+  {cat:'alkanols',q:'What is the functional group of alkanols?',opts:['–CHO','–COOH','–OH','–NH₂'],ans:2,exp:'–OH (hydroxyl) group is the defining functional group of alcohols/alkanols.'},
+  {cat:'alkanols',q:'What is the general formula for primary alkanols?',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ₊₁OH','CₙH₂ₙO₂','CₙH₂ₙ₋₁OH'],ans:1,exp:'CₙH₂ₙ₊₁OH. Same as alkane formula but with one H replaced by OH.'},
+  {cat:'alkanols',q:'What type of alcohol is propan-2-ol?',opts:['Primary','Secondary','Tertiary','Quaternary'],ans:1,exp:'Propan-2-ol: –OH on C2, which is bonded to C1 and C3 → bonded to TWO other carbons → secondary.'},
+  {cat:'alkanols',q:'Oxidation of a primary alcohol with K₂Cr₂O₇/H₂SO₄ first gives:',opts:['Ketone','Carboxylic acid','Aldehyde','Ester'],ans:2,exp:'Primary alcohol → aldehyde (distil off immediately to stop) → carboxylic acid (reflux, excess oxidant).'},
+  {cat:'alkanols',q:'Tertiary alcohols resist oxidation because:',opts:['They are gases','The OH group is too large','There is no H on the carbon bearing –OH','They are non-polar'],ans:2,exp:'Oxidation requires removal of H from the C bearing –OH. Tertiary C has no such H → no oxidation.'},
+  {cat:'alkanols',q:'What is the product when ethanol is dehydrated with conc. H₂SO₄ at 170°C?',opts:['Ethane','Ethanoic acid','Ethene','Diethyl ether'],ans:2,exp:'Elimination of H₂O at 170°C → CH₂=CH₂ (ethene). At 140°C → diethyl ether (intermolecular dehydration).'},
+  {cat:'alkanols',q:'The Lucas test uses which reagent?',opts:['ZnCl₂/conc. HCl','K₂Cr₂O₇/H₂SO₄','Tollens\' reagent','Fehling\'s solution'],ans:0,exp:'Lucas test: anhydrous ZnCl₂ + conc. HCl. Converts –OH to –Cl → cloudiness. 3°=immediate, 2°=5min, 1°=no reaction at RT.'},
+  {cat:'alkanols',q:'Fermentation of glucose produces ethanol and:',opts:['O₂','CO₂','H₂','N₂'],ans:1,exp:'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. Anaerobic process using yeast (enzyme zymase) at 30–40°C.'},
+  {cat:'alkanols',q:'What is the IUPAC name for CH₃CH(OH)CH₃?',opts:['1-propanol','2-propanol','Propan-1-ol','Propan-2-ol'],ans:3,exp:'–OH on carbon 2 of a 3-carbon chain → propan-2-ol. (Note: "2-propanol" is acceptable but IUPAC prefers "propan-2-ol")'},
+  {cat:'alkanols',q:'Esterification involves reaction of an alcohol with a:',opts:['Aldehyde','Carboxylic acid','Amine','Ketone'],ans:1,exp:'ROH + RCOOH ⇌ RCOOR\' + H₂O. Conc. H₂SO₄ catalyst, heat.'},
+  {cat:'alkanols',q:'Reaction of ethanol with sodium metal produces:',opts:['Sodium oxide and water','Sodium ethoxide and hydrogen gas','Sodium hydroxide and ethene','Ethanoic acid and H₂'],ans:1,exp:'2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂. Less vigorous than Na + H₂O. Sodium ethoxide (alkoxide) formed.'},
+  {cat:'alkanols',q:'Why do alcohols have higher boiling points than alkanes of similar molar mass?',opts:['Stronger London dispersion forces','Ionic bonding','Hydrogen bonding between –OH groups','Higher molecular mass'],ans:2,exp:'The –OH group can form hydrogen bonds (O–H···O). These are much stronger than the LDF between alkane molecules → more energy to separate → higher bp.'},
+
+  // ALDEHYDES (8)
+  {cat:'aldehydes',q:'What is the functional group of aldehydes?',opts:['–OH','–COOH','–CHO','C=O in middle of chain'],ans:2,exp:'–CHO group (formyl group) at the END of the carbon chain. The C is bonded to H and =O.'},
+  {cat:'aldehydes',q:'Methanal (formaldehyde) has the formula:',opts:['CH₃CHO','HCHO','CH₃COCH₃','HCOOH'],ans:1,exp:'Methanal: n=1, HCHO. The carbonyl carbon has two H atoms (one in the CHO, one from being C1 = methane base).'},
+  {cat:'aldehydes',q:'Which reagent produces a silver mirror test with aldehydes?',opts:['Fehling\'s','Tollens\'','Lucas','Brady\'s'],ans:1,exp:'Tollens\' reagent [Ag(NH₃)₂]⁺ — reduced to Ag metal by aldehyde → silver mirror on glass. Ketones do NOT react.'},
+  {cat:'aldehydes',q:'Aldehydes on reduction with NaBH₄ give:',opts:['Carboxylic acids','Ketones','Primary alcohols','Secondary alcohols'],ans:2,exp:'RCHO + 2[H] → RCH₂OH. Reduction adds H₂ across C=O → primary alcohol (–CHO has one C–C bond).'},
+  {cat:'aldehydes',q:'Brady\'s reagent (2,4-DNPH) tests for which functional groups?',opts:['Alcohols only','Carboxylic acids only','Carbonyl groups (aldehydes AND ketones)','Alkenes'],ans:2,exp:'2,4-DNPH reacts with any C=O (carbonyl) group → orange/yellow precipitate of 2,4-dinitrophenylhydrazone. Use Tollens\' to distinguish RCHO from RCOR\'.'},
+  {cat:'aldehydes',q:'What colour precipitate does 2,4-DNPH form?',opts:['White','Blue','Orange/yellow','Green'],ans:2,exp:'Orange to yellow precipitate (hydrazone derivative). Deeper orange = more conjugated product. Distinctive and easily spotted.'},
+  {cat:'aldehydes',q:'Ethanal is produced industrially by:',opts:['Oxidation of methanol','Wacker process (ethene + O₂/Pd)','Reduction of ethanoic acid','Cracking of propane'],ans:1,exp:'Wacker process: CH₂=CH₂ + ½O₂ → CH₃CHO. Pd²⁺/CuCl₂ catalyst. Also: oxidation of ethanol.'},
+  {cat:'aldehydes',q:'Fehling\'s solution contains Cu²⁺ ions. When an aldehyde reduces it, what precipitate forms?',opts:['CuO (black)','Cu₂O (brick-red)','Cu (copper metal)','CuSO₄ (blue)'],ans:1,exp:'Cu²⁺ (blue) → Cu⁺ as Cu₂O (brick-red precipitate). Aldehydes reduce the copper; ketones cannot.'},
+
+  // KETONES (8)
+  {cat:'ketones',q:'In a ketone, the carbonyl group C=O is located:',opts:['At the end of the chain','Within the carbon chain (flanked by 2 carbons)','Part of a ring only','Attached to nitrogen'],ans:1,exp:'R–CO–R\'. Both carbons adjacent to C=O are other carbon atoms (not H as in aldehydes).'},
+  {cat:'ketones',q:'What is the molecular formula of propanone (acetone)?',opts:['C₂H₄O','C₃H₆O','CH₂O','C₃H₄O'],ans:1,exp:'Propanone: CH₃COCH₃. 3C, 6H, 1O → C₃H₆O. Also fits CₙH₂ₙO.'},
+  {cat:'ketones',q:'Ketones on reduction with NaBH₄ give:',opts:['Primary alcohols','Secondary alcohols','Carboxylic acids','Aldehydes'],ans:1,exp:'RCOR\' + 2[H] → RCHOHR\'. C=O reduced to C–OH. Since it\'s within the chain → secondary alcohol.'},
+  {cat:'ketones',q:'Which of these CANNOT reduce Fehling\'s solution?',opts:['Glucose','Ethanal','Propanone','Methanal'],ans:2,exp:'Ketones lack an oxidisable H on the carbonyl carbon → cannot be oxidised → do not reduce Fehling\'s. Only aldehydes (and reducing sugars) can.'},
+  {cat:'ketones',q:'The iodoform test gives a yellow precipitate (CHI₃) for:',opts:['All aldehydes','Methyl ketones (CH₃CO–R) and ethanal and ethanol','All alcohols','All carbonyl compounds'],ans:1,exp:'Positive for: CH₃COR (methyl ketones), CH₃CHO (ethanal), and CH₃CH₂OH (ethanol, oxidised in situ to ethanal).'},
+  {cat:'ketones',q:'What is the correct IUPAC name for CH₃COC₂H₅?',opts:['Butanone','Pentan-2-one','Butan-2-one','Propanone'],ans:2,exp:'4-carbon chain with C=O at position 2: butan-2-one. (CH₃ = C1, CO = C2, CH₂ = C3, CH₃ = C4)'},
+  {cat:'ketones',q:'Why do ketones NOT react with Tollens\' reagent?',opts:['They are too large to react','There is no oxidisable H on the carbonyl carbon','They are insoluble in water','They decompose in silver nitrate'],ans:1,exp:'Tollens\' oxidises –CHO to –COOH. Ketones have no H on the C=O carbon → cannot be oxidised → no silver mirror.'},
+  {cat:'ketones',q:'Propanone (acetone) is a widely used solvent because:',opts:['It is ionic','It is miscible with both water and organic solvents','It is a gas at room temp','It has very high boiling point'],ans:1,exp:'Propanone is both polar (C=O) and has a small non-polar part → miscible with water AND many organic solvents. Great all-purpose solvent.'},
+
+  // CARBOXYLIC ACIDS (9)
+  {cat:'carboxylic',q:'What is the general formula for carboxylic acids?',opts:['CₙH₂ₙO','CₙH₂ₙO₂','CₙH₂ₙ₊₂','CₙH₂ₙ₊₁OH'],ans:1,exp:'RCOOH. The –COOH group contains C, 2×O, and H in addition to the carbon chain.'},
+  {cat:'carboxylic',q:'The molecular formula of ethanoic acid is:',opts:['HCOOH','CH₃COOH','C₂H₅COOH','CH₃CH₂COOH'],ans:1,exp:'Ethanoic acid = acetic acid. CH₃COOH. 2 carbons total.'},
+  {cat:'carboxylic',q:'What gas is produced when carboxylic acid reacts with sodium carbonate?',opts:['H₂','O₂','CO₂','SO₂'],ans:2,exp:'2RCOOH + Na₂CO₃ → 2RCOONa + H₂O + CO₂. The CO₂ causes effervescence (fizzing). This tests for carboxylic acids.'},
+  {cat:'carboxylic',q:'Carboxylic acids have high boiling points because they form:',opts:['Triple bonds','Hydrogen-bonded dimers','Ionic lattices','Van der Waals forces only'],ans:1,exp:'RCOOH forms dimers via two O–H···O hydrogen bonds → effectively doubles molecular mass in vapour → very high bp.'},
+  {cat:'carboxylic',q:'Ethanoic acid + NaOH → ?',opts:['Sodium ethanoate + H₂O','Ethanal + H₂O','Ethanol + NaOH','Ester only'],ans:0,exp:'CH₃COOH + NaOH → CH₃COONa + H₂O. Acid-base neutralisation → sodium ethanoate salt.'},
+  {cat:'carboxylic',q:'Carboxylic acids are classified as:',opts:['Strong acids','Weak acids','Very strong acids','Non-acids'],ans:1,exp:'Ka ≈ 10⁻⁵ for most. Only partially dissociate: RCOOH ⇌ RCOO⁻ + H⁺. Equilibrium lies left.'},
+  {cat:'carboxylic',q:'Which has the higher boiling point?',opts:['Ethanol (bp 78°C)','Ethanoic acid (bp 118°C)','They are the same','Depends on pressure'],ans:1,exp:'Ethanoic acid forms stronger H-bonded dimers (2 H-bonds per pair) vs ethanol (1 H-bond per molecule) → much higher bp.'},
+  {cat:'carboxylic',q:'An electron-withdrawing group near –COOH will:',opts:['Decrease acid strength','Increase acid strength (lower pKa)','Have no effect','Make it a strong acid'],ans:1,exp:'EWG (e.g. –Cl, –F, –NO₂) stabilise the carboxylate anion RCOO⁻ by spreading negative charge → equilibrium shifts right → stronger acid.'},
+  {cat:'carboxylic',q:'What reagent converts a carboxylic acid to an acyl chloride?',opts:['PCl₃ or SOCl₂','NaOH','H₂SO₄','LiAlH₄'],ans:0,exp:'RCOOH + SOCl₂ → RCOCl + SO₂ + HCl. Or RCOOH + PCl₅ → RCOCl + POCl₃ + HCl. Acyl chlorides are more reactive derivatives.'},
+
+  // ESTERS (9)
+  {cat:'esters',q:'Esters are formed by reaction of:',opts:['Acid + Base','Alcohol + Carboxylic acid','Aldehyde + Ketone','Alkane + Alkene'],ans:1,exp:'Esterification: ROH + RCOOH ⇌ RCOOR\' + H₂O. Conc. H₂SO₄ as catalyst, heat.'},
+  {cat:'esters',q:'What catalyst is used in esterification?',opts:['KMnO₄','Conc. H₂SO₄','NaOH','Pt catalyst'],ans:1,exp:'Conc. H₂SO₄ acts as both catalyst and dehydrating agent (removes water to shift equilibrium right).'},
+  {cat:'esters',q:'Hydrolysis of an ester with NaOH is called:',opts:['Esterification','Saponification','Fermentation','Halogenation'],ans:1,exp:'Saponification = alkaline hydrolysis. Gives sodium carboxylate + alcohol. Irreversible (unlike acid hydrolysis). Soap-making.'},
+  {cat:'esters',q:'What is the suffix (ending) in ester IUPAC names?',opts:['–ic acid','–ol','–oate','–al'],ans:2,exp:'Esters are named as [alkyl] [alkanoate]. E.g. ethyl ethanoate, methyl propanoate.'},
+  {cat:'esters',q:'Ethyl ethanoate (CH₃COOC₂H₅) is formed from:',opts:['Ethanol + Ethanoic acid','Methanol + Propanoic acid','Propanol + Methanoic acid','Butanol + Ethanoic acid'],ans:0,exp:'Ethanoic acid (CH₃COOH) + Ethanol (C₂H₅OH) → CH₃COOC₂H₅ + H₂O. The ester is named from acid first, then alcohol.'},
+  {cat:'esters',q:'The smell of banana is primarily due to which ester?',opts:['Ethyl ethanoate','Pentyl ethanoate','Methyl butanoate','Propyl acetate'],ans:1,exp:'Pentyl ethanoate (amyl acetate) = banana smell. CH₃COO(CH₂)₄CH₃.'},
+  {cat:'esters',q:'Fats and oils are chemically:',opts:['Esters of glycerol and fatty acids','Esters of ethanol and acetic acid','Carboxylic acids','Alcohols'],ans:0,exp:'Triglycerides = glycerol + 3 long-chain fatty acids (ester bonds). Saponification breaks these bonds → glycerol + soap.'},
+  {cat:'esters',q:'Acid hydrolysis of an ester gives:',opts:['Alcohol + carboxylic acid','Aldehyde + alcohol','Acid + base','Ester + water'],ans:0,exp:'RCOOR\' + H₂O ⇌ RCOOH + R\'OH. Dilute H₂SO₄, reflux. Reversible equilibrium.'},
+  {cat:'esters',q:'Compared to a carboxylic acid of similar molar mass, an ester has:',opts:['Higher boiling point','Lower boiling point','Same boiling point','An ionic structure'],ans:1,exp:'Esters cannot donate H-bonds (no O–H group) → only dipole-dipole + LDF → much lower bp than carboxylic acids which form dimers.'},
+
+  // HALOGENOALKANES (9)
+  {cat:'halogenoalkanes',q:'The functional group in halogenoalkanes is:',opts:['–OH','–COOH','–X (halogen atom)','–NH₂'],ans:2,exp:'Halogen directly bonded to carbon: R–X where X = F, Cl, Br, or I.'},
+  {cat:'halogenoalkanes',q:'Nucleophilic substitution of a halogenoalkane with aqueous NaOH gives:',opts:['Alkene','Alcohol','Amine','Ester'],ans:1,exp:'R–X + NaOH(aq) → R–OH + NaX. The OH⁻ is the nucleophile, attacks δ+C, displaces X⁻.'},
+  {cat:'halogenoalkanes',q:'Elimination reaction of halogenoalkane with hot ethanolic KOH gives:',opts:['Alcohol','Alkene','Alkane','Aldehyde'],ans:1,exp:'R–CHX–CH₂ + KOH/ethanol(hot) → R–CH=CH₂ + KX + H₂O. Removes HX → alkene.'},
+  {cat:'halogenoalkanes',q:'Order of reactivity in nucleophilic substitution (most to least reactive):',opts:['F > Cl > Br > I','I > Br > Cl > F','Cl > Br > I > F','F > I > Br > Cl'],ans:1,exp:'C–I bond weakest (218 kJ/mol) → easiest to break → most reactive. C–F strongest (485 kJ/mol) → least reactive.'},
+  {cat:'halogenoalkanes',q:'What is 1-bromopropane classified as?',opts:['Primary halogenoalkane','Secondary','Tertiary','Quaternary'],ans:0,exp:'The C bearing Br (C1) is bonded to only ONE other carbon (C2) → primary. BrCH₂CH₂CH₃.'},
+  {cat:'halogenoalkanes',q:'Halogenoalkanes react with excess ammonia to give:',opts:['Esters','Amines','Alcohols','Carboxylic acids'],ans:1,exp:'R–X + excess NH₃ → R–NH₂ + HX. Nucleophilic substitution with NH₃. Excess prevents further alkylation.'},
+  {cat:'halogenoalkanes',q:'The C–X bond in halogenoalkanes is polar with:',opts:['δ−C–δ+X','δ+C–δ−X','No polarity (non-polar)','Ionic character'],ans:1,exp:'Halogens are more electronegative than C → pull electron density toward X → δ+C makes it electrophilic → attacked by nucleophiles.'},
+  {cat:'halogenoalkanes',q:'What product forms from nucleophilic substitution of halogenoalkane with KCN?',opts:['Alcohol','Nitrile (one more C in chain)','Amine','Ether'],ans:1,exp:'R–X + KCN → R–CN + KX. The chain is extended by ONE carbon. Very useful for carbon chain elongation in synthesis.'},
+  {cat:'halogenoalkanes',q:'Aqueous silver nitrate (AgNO₃) tests for halogens in halogenoalkanes. Which precipitate does AgBr give?',opts:['White precipitate','Pale yellow precipitate','Yellow precipitate','No precipitate'],ans:1,exp:'AgCl = white, AgBr = pale/cream yellow, AgI = yellow. React halogenoalkane first with NaOH(aq), then acidify with HNO₃, then add AgNO₃.'},
+
+  // AMINES (8)
+  {cat:'amines',q:'Primary amines contain how many alkyl/aryl groups on nitrogen?',opts:['Zero (only H)','One','Two','Three'],ans:1,exp:'Primary amine: RNH₂ — one organic group + two H on N. Secondary: R₂NH. Tertiary: R₃N.'},
+  {cat:'amines',q:'What is the functional group of primary amines?',opts:['–COOH','–NH₂','–OH','–CHO'],ans:1,exp:'–NH₂ (amino group) is the primary amine functional group.'},
+  {cat:'amines',q:'Amines are classified as:',opts:['Acids','Bases','Neutral compounds','Amphoteric'],ans:1,exp:'Amines have a lone pair on N → can donate to H⁺ → Brønsted-Lowry bases. Also Lewis bases.'},
+  {cat:'amines',q:'Methylamine reacts with HCl to form:',opts:['Methylammonium chloride','Dimethylamine','Methanol','Methanoic acid'],ans:0,exp:'CH₃NH₂ + HCl → CH₃NH₃⁺Cl⁻ (methylammonium chloride). Salt formation — amine donates lone pair to H⁺.'},
+  {cat:'amines',q:'Which reagent reduces a nitrile (R–CN) to a primary amine (R–CH₂NH₂)?',opts:['NaOH','LiAlH₄','H₂SO₄','KMnO₄'],ans:1,exp:'LiAlH₄ is a powerful reducing agent: R–C≡N + 4[H] → R–CH₂–NH₂. Used in synthesis of primary amines with one extra C.'},
+  {cat:'amines',q:'Why is aniline (C₆H₅NH₂) a weaker base than methylamine (CH₃NH₂)?',opts:['Aniline is larger','The lone pair on N delocalises into the benzene ring','Aniline has more bonds','Aniline is non-polar'],ans:1,exp:'Resonance delocalises N lone pair into aromatic ring → less available to donate to H⁺ → weaker base. Aniline pKb=9.4; methylamine pKb=3.4.'},
+  {cat:'amines',q:'Nitrobenzene is reduced to aniline using which conditions?',opts:['H₂/Ni','Sn/HCl, then NaOH','LiAlH₄','NaBH₄'],ans:1,exp:'C₆H₅NO₂ + 3[H₂] → C₆H₅NH₂ + 2H₂O. Industrial: Fe/HCl. Laboratory: Sn + conc. HCl → aniline as salt → add NaOH to liberate free amine.'},
+  {cat:'amines',q:'Diazotisation of a primary aromatic amine requires:',opts:['NaOH, room temp','NaNO₂/HCl at 0–5°C','Conc. H₂SO₄, heat','LiAlH₄'],ans:1,exp:'ArNH₂ + NaNO₂ + 2HCl at 0–5°C → ArN₂⁺Cl⁻ (diazonium salt). Must keep cold — diazonium salts decompose above 5°C. Used in azo dye synthesis.'},
+
+  // AMIDES (7)
+  {cat:'amides',q:'Amides contain which functional group?',opts:['–NH₂','–CONH₂ (or –CONHR)','–COOH','–NH– only'],ans:1,exp:'The amide group –CONH₂ contains a carbonyl (C=O) bonded to nitrogen. In N-substituted amides: –CONHR or –CONR₂.'},
+  {cat:'amides',q:'Amides are formed by reaction of an amine with:',opts:['An aldehyde','An acyl chloride or acid anhydride','An alcohol','An alkene'],ans:1,exp:'RNH₂ + R\'COCl → R\'CONHR + HCl. Vigorous reaction, no catalyst needed. Or use (RCO)₂O — milder.'},
+  {cat:'amides',q:'Alkaline hydrolysis of an amide with NaOH gives:',opts:['Amine + carboxylic acid (as salt) → sodium carboxylate + ammonia','Alcohol + amine','Aldehyde + amine','Ester + H₂O'],ans:0,exp:'RCONH₂ + NaOH → RCOONa + NH₃. The ammonia gas is released (test with damp litmus).'},
+  {cat:'amides',q:'Nylon-6,6 is classified as which type of polymer?',opts:['Addition polymer','Condensation polyamide','Radical polymer','Cationic polymer'],ans:1,exp:'Nylon-6,6 is made from hexanedioic acid + hexane-1,6-diamine → condensation with loss of H₂O → polyamide linkage (–CONH–).'},
+  {cat:'amides',q:'The peptide bond in proteins is an example of:',opts:['An ester bond','An amide bond','An ionic bond','A coordinate bond'],ans:1,exp:'–CO–NH– linking amino acids. Has partial double bond character due to resonance of N lone pair with C=O → planar, restricted rotation.'},
+  {cat:'amides',q:'Reduction of an amide with LiAlH₄ gives:',opts:['Carboxylic acid','Primary amine','Secondary alcohol','Aldehyde'],ans:1,exp:'RCONH₂ + 4[H] → RCH₂NH₂. Reduces both C=O and C–N → primary amine with one more CH₂ in chain.'},
+  {cat:'amides',q:'Amides are nearly neutral because:',opts:['Lone pair on N is delocalised into C=O (resonance)','They contain no nitrogen','They are insoluble','They are gases'],ans:0,exp:'The C=O withdraws N lone pair by resonance (C=O conjugation with N) → lone pair less available → very weak base (pKb ≈ 15). Unlike amines which are clearly basic.'},
+
+  // POLYMERS (8)
+  {cat:'polymers',q:'In addition polymerisation, what happens to the monomer atoms?',opts:['A small molecule is lost','All atoms in the monomer are in the polymer — nothing is lost','Two monomers react with loss of H₂O','Random rearrangement occurs'],ans:1,exp:'Addition: monomers add together with NO by-product. n CH₂=CH₂ → [–CH₂CH₂–]ₙ. All atoms retained.'},
+  {cat:'polymers',q:'The monomer of poly(propene) is:',opts:['Ethene','Propene','Butene','Styrene'],ans:1,exp:'Poly(propene) = polypropylene (PP). Monomer: CH₂=CHCH₃ (propene). Repeat unit: –CH₂CH(CH₃)–.'},
+  {cat:'polymers',q:'PET (polyethylene terephthalate) is an example of:',opts:['Addition polymer','Condensation polyester','Radical polymer','Ionic polymer'],ans:1,exp:'PET: ethane-1,2-diol + benzene-1,4-dicarboxylic acid → polyester + H₂O. Used in plastic bottles and polyester fabric.'},
+  {cat:'polymers',q:'Which polymer is formed by addition polymerisation of chloroethene?',opts:['Nylon','PVC','Terylene','Polystyrene'],ans:1,exp:'Poly(chloroethene) = PVC (polyvinyl chloride). n CH₂=CHCl → [–CH₂CHCl–]ₙ. Used in pipes, flooring, window frames.'},
+  {cat:'polymers',q:'The repeat unit of poly(ethene) is:',opts:['–CH₂CH₂–','–CH₂–','–CH=CH–','–C₂H₄ (ring)'],ans:0,exp:'Each ethene monomer (CH₂=CH₂) gives a –CH₂CH₂– repeat unit when the double bond opens.'},
+  {cat:'polymers',q:'Why are addition polymers generally non-biodegradable?',opts:['They are too expensive','They have no functional groups that can be attacked by enzymes or water','They melt at high temperature','They contain nitrogen'],ans:1,exp:'All C–C and C–H bonds. No ester, amide, or other hydrolysable groups → very stable → persist in environment for centuries.'},
+  {cat:'polymers',q:'Kevlar is a polyamide used in bullet-proof vests. Its high strength comes from:',opts:['Ionic cross-links','Extensive inter-chain hydrogen bonding between –CONH– groups','Van der Waals forces','Covalent cross-links only'],ans:1,exp:'Kevlar chains align in sheets held by many H-bonds (N–H···O=C) between parallel chains → extreme tensile strength.'},
+  {cat:'polymers',q:'Condensation polymerisation always involves:',opts:['Opening of a double bond','Two functional groups reacting with loss of a small molecule (H₂O or HCl)','Radical chain reaction','Ionic mechanism'],ans:1,exp:'Each condensation step forms a new bond AND releases a small molecule — H₂O (polyesters, polyamides) or HCl (from acyl chloride route).'},
+
+  // GENERAL / MIXED (12)
+  {cat:'alkanes',q:'Isomers of pentane (C₅H₁₂) — how many structural isomers exist?',opts:['2','3','4','5'],ans:1,exp:'3 isomers: n-pentane (straight), 2-methylbutane (one branch), 2,2-dimethylpropane (neopentane).'},
+  {cat:'alkenes',q:'Which compound has the highest degree of unsaturation (DBE)?',opts:['Hexane','Hex-1-ene','Hex-1-yne','Benzene'],ans:3,exp:'DBE: hexane=0, hexene=1, hexyne=2, benzene=4 (3 double bonds + ring). DBE=(2×6+2−6)/2=4 for benzene.'},
+  {cat:'alkanols',q:'Which test distinguishes an aldehyde from a ketone?',opts:['Bromine water','Tollens\' silver mirror test','Litmus paper','Limewater'],ans:1,exp:'Tollens\' reagent: aldehyde → silver mirror; ketone → no reaction. Both give orange precipitate with 2,4-DNPH.'},
+  {cat:'alkanes',q:'Cracking of large alkanes produces:',opts:['Only alkanes','Alkenes + shorter chain alkanes','Only alkenes','Carboxylic acids'],ans:1,exp:'e.g. C₁₀H₂₂ → C₅H₁₂ + C₅H₁₀. Shorter alkane + alkene(s). Used to make more useful smaller molecules and alkenes for polymers.'},
+  {cat:'alkanes',q:'Members of a homologous series differ from each other by:',opts:['A carbon atom only','A –CH₂– unit','A methyl group','An oxygen atom'],ans:1,exp:'Each consecutive member of a homologous series has one more –CH₂– (methylene group) than the previous. Molar mass increases by 14 g/mol each time.'},
+  {cat:'alkanols',q:'The correct IUPAC name for CH₃CH₂COOC₂H₅ is:',opts:['Ethyl ethanoate','Ethyl propanoate','Propyl ethanoate','Methyl butanoate'],ans:1,exp:'C₂H₅ alkyl from ethanol; CH₃CH₂COO from propanoic acid → ethyl propanoate.'},
+  {cat:'aldehydes',q:'Which of the following is a primary alcohol that gives ethanal on oxidation?',opts:['Methanol','Ethanol','Propan-1-ol','Propan-2-ol'],ans:1,exp:'Ethanol (CH₃CH₂OH) → ethanal (CH₃CHO) → ethanoic acid (CH₃COOH) with excess oxidant.'},
+  {cat:'carboxylic',q:'The IUPAC name of HCOOH is:',opts:['Ethanoic acid','Methanoic acid','Propanoic acid','Formic acid'],ans:1,exp:'1 carbon: meth- + anoic acid = methanoic acid. HCOOH. (Formic acid is the common name.)'},
+  {cat:'arenes',q:'Which of the following is NOT an arene?',opts:['Benzene','Toluene','Cyclohexane','Naphthalene'],ans:2,exp:'Cyclohexane (C₆H₁₂) is a cycloalkane — no aromatic ring, no delocalised π electrons. Naphthalene has two fused benzene rings.'},
+  {cat:'halogenoalkanes',q:'What type of mechanism is the reaction of a primary halogenoalkane with NaOH(aq)?',opts:['SN1 (unimolecular)','SN2 (bimolecular)','Electrophilic addition','Free radical'],ans:1,exp:'Primary halogenoalkanes undergo SN2: one-step backside attack by OH⁻ on the δ+ carbon — rate depends on BOTH halogenoalkane and nucleophile concentration.'},
+  {cat:'amines',q:'Which compound is both an amine and a carboxylic acid?',opts:['Glycine (H₂NCH₂COOH)','Ethanol','Aniline','Acetic acid'],ans:0,exp:'Glycine is an amino acid: has –NH₂ group AND –COOH group. Amino acids are the building blocks of proteins.'},
+  {cat:'polymers',q:'Biodegradable plastic PLA (polylactic acid) is made from which type of polymerisation?',opts:['Addition polymerisation of propene','Condensation polymerisation of lactic acid','Free radical of ethene','Anionic of styrene'],ans:1,exp:'PLA: ring-opening polymerisation or condensation of lactic acid (CH₃CH(OH)COOH) → polyester with ester linkages. Hydrolysable → biodegradable.'},
+];
+
+// ═══════════════ QUIZ STATE ═══════════════
+let activeQuestions = [];
+let currentQ = 0;
+let userAnswers = [];
+let selectedCat = 'all';
+
+// Category select
+document.getElementById('cat-btns').addEventListener('click', e=>{
+  const btn = e.target.closest('.test-ctrl-btn');
+  if(!btn) return;
+  document.querySelectorAll('.test-ctrl-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedCat = btn.dataset.cat;
+});
+
+document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+
+function startQuiz(){
+  let pool = selectedCat === 'all' ? QUESTIONS : QUESTIONS.filter(q=>q.cat===selectedCat);
+  // Shuffle and take up to pool length
+  activeQuestions = shuffle([...pool]);
+  userAnswers = new Array(activeQuestions.length).fill(null);
+  currentQ = 0;
+  document.getElementById('test-setup').style.display='none';
+  document.getElementById('quiz-area').style.display='block';
+  document.getElementById('results-area').style.display='none';
+  renderQuestion();
+}
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function renderQuestion(){
+  const total = activeQuestions.length;
+  const q = activeQuestions[currentQ];
+  const ua = userAnswers[currentQ];
+  const answered = ua !== null;
+
+  // Progress
+  document.getElementById('quiz-bar').style.width = ((currentQ+1)/total*100)+'%';
+  document.getElementById('quiz-counter').textContent = `Question ${currentQ+1} of ${total}`;
+  const score = userAnswers.filter((a,i)=> a === activeQuestions[i].ans).length;
+  const answeredCount = userAnswers.filter(a=>a!==null).length;
+  document.getElementById('quiz-score-live').textContent = `Score: ${score}/${answeredCount}`;
+  document.getElementById('quiz-dot-counter').textContent = `${currentQ+1} / ${total}`;
+
+  // Build card
+  const catLabel = q.cat.charAt(0).toUpperCase()+q.cat.slice(1);
+  let optHTML = q.opts.map((opt,i)=>{
+    let cls = 'q-option';
+    if(answered){
+      cls += ' answered';
+      if(i===q.ans) cls+=' correct';
+      else if(i===ua) cls+=' wrong';
+    }
+    const letters = ['A','B','C','D'];
+    return `<div class="${cls}" onclick="selectAnswer(${i})" data-idx="${i}">
+      <span class="opt-letter">${letters[i]}</span><span>${opt}</span>
+    </div>`;
+  }).join('');
+
+  let explainHTML = answered
+    ? `<div class="q-explain" style="display:block">${q.exp}</div>`
+    : `<div class="q-explain"></div>`;
+
+  document.getElementById('quiz-questions-container').innerHTML =
+    `<div class="q-card">
+      <div class="q-meta"><span>Category: ${catLabel}</span><span>Q${currentQ+1}</span></div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">${optHTML}</div>
+      ${explainHTML}
+    </div>`;
+
+  // Buttons
+  document.getElementById('prev-btn').disabled = currentQ===0;
+  const isLast = currentQ===total-1;
+  document.getElementById('next-btn').textContent = isLast ? 'Last Question' : 'Next →';
+  document.getElementById('next-btn').disabled = isLast;
+
+  // Show submit if all answered
+  const allAnswered = userAnswers.every(a=>a!==null);
+  document.getElementById('submit-all-btn').style.display = allAnswered ? 'block' : 'none';
+}
+
+function selectAnswer(idx){
+  if(userAnswers[currentQ]!==null) return; // already answered
+  userAnswers[currentQ] = idx;
+  renderQuestion();
+}
+
+function navigate(dir){
+  currentQ += dir;
+  currentQ = Math.max(0, Math.min(activeQuestions.length-1, currentQ));
+  renderQuestion();
+}
+
+function showResults(){
+  document.getElementById('quiz-area').style.display='none';
+  document.getElementById('results-area').style.display='block';
+
+  const total = activeQuestions.length;
+  const score = userAnswers.filter((a,i)=> a===activeQuestions[i].ans).length;
+  const pct = Math.round(score/total*100);
+
+  document.getElementById('res-fraction').textContent = `${score} / ${total}`;
+  document.getElementById('res-percent').textContent = `${pct}% Correct`;
+
+  let grade='';
+  if(pct>=90) grade='🏆 Outstanding — A+';
+  else if(pct>=75) grade='⭐ Excellent — A';
+  else if(pct>=60) grade='👍 Good — B';
+  else if(pct>=50) grade='📖 Developing — C';
+  else grade='📚 Needs Review — Keep Studying!';
+  document.getElementById('res-grade').textContent = grade;
+
+  // Category breakdown
+  const cats = {};
+  activeQuestions.forEach((q,i)=>{
+    if(!cats[q.cat]) cats[q.cat]={right:0,total:0};
+    cats[q.cat].total++;
+    if(userAnswers[i]===q.ans) cats[q.cat].right++;
+  });
+  const catsHTML = Object.entries(cats).map(([cat,data])=>{
+    const p = Math.round(data.right/data.total*100);
+    return `<div class="result-cat">
+      <div class="result-cat-name">${cat.charAt(0).toUpperCase()+cat.slice(1)}</div>
+      <div class="result-cat-score">${data.right}/${data.total}</div>
+      <div style="font-family:var(--font-m);font-size:11px;color:var(--muted)">${p}%</div>
+      <div class="result-cat-bar"><div class="result-cat-fill" style="width:${p}%"></div></div>
+    </div>`;
+  }).join('');
+  document.getElementById('res-cats').innerHTML = catsHTML;
+
+  // Review
+  const reviewHTML = activeQuestions.map((q,i)=>{
+    const correct = userAnswers[i]===q.ans;
+    const letters = ['A','B','C','D'];
+    return `<div class="result-review-item">
+      <div class="rev-icon ${correct?'right':'wrong'}">${correct?'✓':'✗'}</div>
+      <div>
+        <div class="rev-q"><strong>Q${i+1}:</strong> ${q.q}</div>
+        <div class="rev-a right">✓ ${letters[q.ans]}. ${q.opts[q.ans]}</div>
+        ${!correct ? `<div class="rev-a wrong">Your answer: ${letters[userAnswers[i]]}. ${q.opts[userAnswers[i]]}</div>` : ''}
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">${q.exp}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('res-review').innerHTML = reviewHTML;
+
+  document.getElementById('results-area').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function resetTest(){
+  document.getElementById('test-setup').style.display='block';
+  document.getElementById('quiz-area').style.display='none';
+  document.getElementById('results-area').style.display='none';
+  document.getElementById('test').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ═══════════════ SCROLL REVEAL ═══════════════
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ═══════════════ NAV ACTIVE ═══════════════
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-80) cur=s.id; });
+  document.querySelectorAll('.nav-scroll a').forEach(a=>{
+    a.classList.toggle('active', a.getAttribute('href')==='#'+cur);
+  });
+},{passive:true});
+</script>
+</body>
+</html>
